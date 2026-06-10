@@ -82,6 +82,20 @@ export class BrandController {
     });
   });
 
+  generateContent = asyncHandler(async (req: Request, res: Response) => {
+    const { name } = req.body as { name?: string };
+    if (!name || !name.trim()) {
+      throw new AppError("Brand name is required", 400);
+    }
+
+    const generated = await this.brandService.generateBrandDescription(name.trim());
+
+    return sendSuccess(res, {
+      message: "Brand description generated successfully",
+      data: generated,
+    });
+  });
+
   create = asyncHandler(async (req: Request, res: Response) => {
     const dto = createBrandSchema.parse(req.body);
     const brand = await this.brandService.createBrand(dto);

@@ -1,0 +1,600 @@
+\ifdefined\FULLREPORT\else
+\documentclass[12pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[french,english]{babel}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{multirow}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{pdflscape}
+\geometry{margin=1in}
+
+\setlength{\parindent}{1.5em}
+\usepackage{indentfirst}
+
+\graphicspath{{./}{./vertopal_c2a19ad91d814503ad6eefd55ac22ae8/media/}{./screenshots/}{./docs/screenshots/}}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric}
+
+\lstset{
+    basicstyle=\small\ttfamily,
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny,
+    tabsize=2,
+    backgroundcolor=\color{gray!5}
+}
+
+\setlist[enumerate,1]{label=\alph*)}
+\newcounter{subsubsubsection}[subsubsection]
+\renewcommand{\thesubsubsubsection}{\thesubsubsection.\arabic{subsubsubsection}}
+\newcommand{\subsubsubsection}[1]{\refstepcounter{subsubsubsection}\vspace{0.3cm}\noindent\textbf{\thesubsubsubsection\quad #1}\par}
+\makeatletter
+\def\@makechapterhead#1{%
+  \vspace*{40\p@}%
+  {\parindent \z@ \raggedright \normalfont
+    \interlinepenalty\@M
+    \Huge \bfseries #1\par\nobreak
+    \vskip 30\p@
+  }}
+\def\@makeschapterhead#1{%
+  \vspace*{40\p@}%
+  {\parindent \z@ \raggedright \normalfont
+    \interlinepenalty\@M
+    \Huge \bfseries #1\par\nobreak
+    \vskip 30\p@
+  }}
+\makeatother
+
+\renewcommand{\thesection}{\Roman{section}}
+\setcounter{secnumdepth}{3}
+
+\definecolor{diagblue}{RGB}{230,240,252}
+\definecolor{diaggreen}{RGB}{230,244,234}
+\definecolor{diagorange}{RGB}{252,239,223}
+\definecolor{diaggray}{RGB}{245,245,245}
+\definecolor{apiFirstCol}{RGB}{232,241,250}
+
+\tikzset{
+  umlclass/.style={
+    draw,
+    rounded corners=3pt,
+    fill=diagblue,
+    align=left,
+    inner sep=6pt,
+    minimum width=3.4cm
+  },
+  compbox/.style={
+    draw,
+    rounded corners=3pt,
+    fill=diaggreen,
+    align=center,
+    inner sep=6pt,
+    minimum width=3cm,
+    minimum height=1cm
+  },
+  deploybox/.style={
+    draw,
+    rounded corners=3pt,
+    fill=diagorange,
+    align=center,
+    inner sep=6pt,
+    minimum width=3.1cm,
+    minimum height=1cm
+  },
+  packagebox/.style={
+    draw,
+    rounded corners=4pt,
+    fill=diaggray,
+    inner sep=10pt
+  },
+  diagramarrow/.style={-Latex, thick}
+}
+
+\newcommand{\reportplaceholder}[2]{%
+  \fbox{%
+    \parbox[c][5.2cm][c]{0.88\textwidth}{\centering
+      \textbf{Image to add}\\[0.25cm]
+      \texttt{#1}\\[0.2cm]
+      #2
+    }%
+  }%
+}
+
+\newcommand{\reportfigure}[5]{%
+\begin{figure}[H]
+    \centering
+    \IfFileExists{#2}{
+        \includegraphics[width=#1]{#2}
+    }{
+        \reportplaceholder{#2}{#5}
+    }
+    \caption{#3}
+    \label{#4}
+\end{figure}
+}
+
+\newcommand{\reporturlfigure}[6]{%
+\begin{figure}[H]
+    \centering
+    \IfFileExists{#2}{
+        \includegraphics[width=#1]{#2}
+    }{
+        \reportplaceholder{#2}{#5}
+    }
+    \caption{#3}
+    \label{#4}
+\end{figure}
+}
+
+\newcommand{\sequencediagrampage}[4]{%
+    \thispagestyle{plain}
+    \noindent Figure~\ref{#1} #2\par
+
+\begin{figure}[H]
+    \centering
+    \hspace*{-0.09\linewidth}
+    \includegraphics[width=1.18\linewidth]{#3}
+    \caption{#4}
+    \label{#1}
+\end{figure}
+}
+
+\begin{document}
+\fi
+
+\ifdefined\FULLREPORT\else
+\setcounter{chapter}{2}
+\setcounter{page}{21}
+
+\clearpage
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{center}
+  {\Huge\bfseries Chapter 2\par}
+  \vspace{0.8cm}
+  {\LARGE\bfseries Sprint 1: Environment Setup, Authentication, and Catalog\par}
+\end{center}
+\vspace*{\fill}
+\clearpage
+\fi
+
+
+
+
+
+
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+This chapter presents the work we completed during Sprint~1. During this iteration, we built the technical foundation of the project, initialized the database structure, secured the authentication workflow, and delivered the first catalog browsing features. To reflect the way we executed the sprint, the chapter is organized into five activities: analysis, design, coding, implementation, and retrospective.
+
+\section{Sprint Backlog}
+
+Table~\ref{tab:sprint1-backlog} lists the user stories selected for Sprint~1 with their detailed tasks, assigned team member, and duration for each task.
+
+\begin{longtable}{|p{4cm}|p{5.8cm}|p{2cm}|p{1.5cm}|}
+\caption{Sprint~1 backlog}\label{tab:sprint1-backlog}\\
+\hline
+\rowcolor{apiFirstCol}
+\textbf{User Story} & \textbf{Task} & \textbf{Team Member} & \textbf{Period} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor{apiFirstCol}
+\textbf{User Story} & \textbf{Task} & \textbf{Team Member} & \textbf{Period} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\multirow{2}{4cm}{As a developer, I want to set up the environment and initialize the project} & Backend: initialize the Express workspace, configure environment variables, and prepare Docker Compose with PostgreSQL and pgAdmin. & Mokhtar & 1 d \\
+\cline{2-4}
+ & Frontend and integration: initialize the Next.js workspace, prepare the shared layout guide, write Dockerfiles, and connect the frontend to the backend base URL (Uniform Resource Locator). & Bessem & 1 d \\
+\hline
+\multirow{2}{4cm}{As a developer, I want to define the database structure and apply the first migrations} & Backend: create the Prisma project, define models and relations for users, products, categories, brands, and promotions, and generate the initial migration files. & Mokhtar & 2 d \\
+\cline{2-4}
+ & Frontend and backend: align field names with the catalog, profile, and detail page data structures. & Bessem & 1 d \\
+\hline
+\multirow{2}{4cm}{As a visitor, I can create an account} & Frontend: design and implement the registration page layout, form fields, visual style, and feedback states. & Bessem & 1 d \\
+\cline{2-4}
+ & Backend and integration: create the account service, registration endpoint, input rules, and connect the form to the API (Application Programming Interface). & Mokhtar & 1 d \\
+\hline
+\multirow{2}{4cm}{As a user, I can log in to my account} & Frontend: design the login page layout, form states, visual style, and session feedback. & Bessem & 1 d \\
+\cline{2-4}
+ & Backend and integration: implement credential verification, JWT (JSON Web Token) refresh flow, protected session state, and form connection. & Mokhtar & 1 d \\
+\hline
+\multirow{2}{4cm}{As a user, I can reset my password via a secure email link} & Frontend: design and implement the forgot-password and reset-password interfaces with clear feedback states. & Bessem & 1 d \\
+\cline{2-4}
+ & Backend and integration: implement secure token generation, email dispatch, reset request, password update, and page connection. & Mokhtar & 2 d \\
+\hline
+\multirow{2}{4cm}{As a user, I can change my password from my profile} & Frontend: design the password change block in the profile area and implement the connected form. & Mokhtar & 1 d \\
+\cline{2-4}
+ & Backend: create the authenticated password change endpoint, verify the old password, and invalidate active sessions. & Bessem & 1 d \\
+\hline
+\multirow{2}{4cm}{As a user, I can view and update my profile information} & Frontend: design the profile page sections, editable fields, load state, and save feedback. & Bessem & 1 d \\
+\cline{2-4}
+ & Backend and integration: define editable fields, implement retrieval and update endpoints, and connect load/save actions. & Mokhtar & 1 d \\
+\hline
+\multirow{2}{4cm}{As a visitor, I can browse the product catalog} & Frontend: design the product listing page, product cards, sorting controls, and responsive layout. & Mokhtar & 1 d \\
+\cline{2-4}
+ & Backend and integration: implement paginated product retrieval, sorting rules, product loading, and pagination controls. & Bessem & 1 d \\
+\hline
+\multirow{2}{4cm}{As a visitor, I can view the detail page of a product} & Frontend: design the product detail page structure, image section, information layout, and responsive states. & Bessem & 1 d \\
+\cline{2-4}
+ & Backend and integration: implement the detail endpoint with related catalog data and connect all displayed fields. & Mokhtar & 1 d \\
+\hline
+\multirow{2}{4cm}{As a visitor, I can search for products by keyword} & Frontend: design the search bar placement, results header, empty state, and search interaction. & Mokhtar & 1 d \\
+\cline{2-4}
+ & Backend and integration: implement keyword search on the product endpoint and connect result rendering. & Bessem & 1 d \\
+\hline
+\multirow{2}{4cm}{As a visitor, I can filter products by category} & Frontend: design the category filter panel with parent and child category levels and selected states. & Bessem & 1 d \\
+\cline{2-4}
+ & Backend and integration: implement the category tree, catalog filtering logic, and result refresh behavior. & Mokhtar & 1 d \\
+\hline
+\multirow{1}{4cm}{As a visitor, I can filter products by brand} & Full-stack: implement brand retrieval, brand filter query, filter block, selected state, and catalog refresh. & Mokhtar & 1 d \\
+\hline
+\multirow{2}{4cm}{As a visitor, I can view active promotions and flash sales} & Frontend: design promotion highlight blocks, flash sale sections, and responsive storefront placement. & Bessem & 1 d \\
+\cline{2-4}
+ & Backend and integration: define active offer rules, implement the promotions endpoint, and connect promotional blocks to live data. & Mokhtar & 2 d \\
+\hline
+\multirow{2}{4cm}{As a developer, I want to deploy locally and prepare the Sprint~1 baseline} & Backend: finalize service startup order, data volumes, shared environment settings, and container startup sequence. & Bessem & 1 d \\
+\cline{2-4}
+ & Frontend and integration: prepare API (Application Programming Interface) base URL (Uniform Resource Locator) configuration, review page consistency, apply final visual corrections, and stabilize the Sprint~1 baseline. & Mokhtar & 1 d \\
+\hline
+\end{longtable}
+
+% ----------------------------------------------------------------------------
+% DEPLOYMENT AND ENVIRONMENT SETUP
+% ----------------------------------------------------------------------------
+
+\section{Deployment and Environment Setup}
+
+\subsection{Git Collaboration }
+
+Figure~\ref{fig:s1-git-creation} presents the GitHub repository created for the project.
+
+\reportfigure{0.82\textwidth}{github-creation.png}{GitHub repository creation}{fig:s1-git-creation}{Add the repository creation image here.}
+
+At the beginning of Sprint 1, we created a shared repository that enabled both team members to collaborate on the same project, share code, and manage project updates efficiently.
+
+Figure~\ref{fig:s1-git-collaborator} presents the GitHub collaborator invitation used for team onboarding.
+
+\reportfigure{0.82\textwidth}{git.png}{GitHub collaborator invitation}{fig:s1-git-collaborator}{Add the collaborator invitation image here.}
+
+Figure~\ref{fig:s1-git-env}shows the successful execution of the Git clone command used to download the project repository from GitHub.
+
+\reportfigure{0.82\textwidth}{git-env-sharing.png}{Successful cloning of the project repository using Git}{fig:s1-git-env}{Add the environment sharing image here.}
+
+\subsection{Docker Deployment}
+
+We used Docker to run the frontend, backend, PostgreSQL, and pgAdmin services in the same local environment.
+
+Figure~\ref{fig:s1-deployment} shows the Docker Compose deployment architecture of Sprint~1, highlighting the communication between the frontend, backend, database, and database administration containers.
+
+\reportfigure{0.62\textwidth}{s1-deployment-diagram.png}{Sprint~1 deployment diagram}{fig:s1-deployment}{Export the Sprint~1 deployment diagram here.}
+
+% ----------------------------------------------------------------------------
+% ANALYSIS ACTIVITY
+% ----------------------------------------------------------------------------
+
+\section{Analysis Activity}
+
+\subsection{Use Case Diagram}
+
+This figure presents the features implemented during this sprint.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{sprint1-usecase.png}
+    \caption{Sprint~1 use cases}
+    \label{fig:sprint1-usecase}
+\end{figure}
+
+\subsection{API (Application Programming Interface) Specification}
+
+\begin{longtable}{|p{5.3cm}|p{1.7cm}|p{4.7cm}|p{4.2cm}|}
+\caption{Authentication package endpoints}\label{tab:s1-api-auth}\\
+\hline
+\rowcolor{apiFirstCol}
+\textbf{Endpoint} & \textbf{Method} & \textbf{Parameters} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor{apiFirstCol}
+\textbf{Endpoint} & \textbf{Method} & \textbf{Parameters} & \textbf{Description} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\texttt{/api/auth/register} & POST & \texttt{name}, \texttt{email}, \texttt{password}, optional \texttt{phone} & Create a new user account \\
+\hline
+\texttt{/api/auth/login} & POST & \texttt{email}, \texttt{password} & Authenticate a user and return an access token \\
+\hline
+\texttt{/api/auth/refresh} & POST & \texttt{httpOnly} refresh cookie & Rotate the refresh token and issue a new access token \\
+\hline
+\texttt{/api/auth/logout} & POST & \texttt{httpOnly} refresh cookie & Revoke the current refresh token \\
+\hline
+\texttt{/api/auth/logout-all} & POST & Bearer token & Revoke all user sessions \\
+\hline
+\texttt{/api/auth/forgot-password} & POST & \texttt{email} & Generate a password reset token and send the email \\
+\hline
+\texttt{/api/auth/reset-password} & POST & \texttt{token}, \texttt{password} & Validate the reset token and save the new password \\
+\hline
+\texttt{/api/auth/change-password} & POST & Bearer token, \texttt{currentPassword}, \texttt{newPassword} & Change the password from the authenticated area \\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{4.1cm}|p{1.7cm}|p{4.7cm}|p{4.2cm}|}
+\caption{User profile endpoints}\label{tab:s1-api-user}\\
+\hline
+\rowcolor{apiFirstCol}
+\textbf{Endpoint} & \textbf{Method} & \textbf{Parameters} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor{apiFirstCol}
+\textbf{Endpoint} & \textbf{Method} & \textbf{Parameters} & \textbf{Description} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\texttt{/api/users/me} & GET & Bearer token & Return the profile of the authenticated user \\
+\hline
+\texttt{/api/users/me} & PATCH & Bearer token, editable profile fields & Update the user profile \\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{4.1cm}|p{1.7cm}|p{4.7cm}|p{4.2cm}|}
+\caption{Catalog endpoints}\label{tab:s1-api-catalog}\\
+\hline
+\rowcolor{apiFirstCol}
+\textbf{Endpoint} & \textbf{Method} & \textbf{Parameters} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor{apiFirstCol}
+\textbf{Endpoint} & \textbf{Method} & \textbf{Parameters} & \textbf{Description} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\texttt{/api/products} & GET & \texttt{page}, \texttt{limit}, \texttt{categoryId}, \texttt{minPrice}, \texttt{maxPrice}, \texttt{search}, \texttt{promoOnly}, \texttt{sortBy} & Return the product list with filters and pagination \\
+\hline
+\texttt{/api/products/:id} & GET & Product identifier & Return one product with its related catalog data \\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{4.4cm}|p{1.7cm}|p{4.7cm}|p{4.2cm}|}
+\caption{Category and brand endpoints}\label{tab:s1-api-taxonomy}\\
+\hline
+\rowcolor{apiFirstCol}
+\textbf{Endpoint} & \textbf{Method} & \textbf{Parameters} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor{apiFirstCol}
+\textbf{Endpoint} & \textbf{Method} & \textbf{Parameters} & \textbf{Description} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\texttt{/api/categories/tree} & GET & None & Return the category tree used in the storefront \\
+\hline
+\texttt{/api/brands} & GET & None & Return the list of available brands \\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{4.8cm}|p{1.7cm}|p{4.7cm}|p{4.2cm}|}
+\caption{Promotions endpoints}\label{tab:s1-api-promo}\\
+\hline
+\rowcolor{apiFirstCol}
+\textbf{Endpoint} & \textbf{Method} & \textbf{Parameters} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor{apiFirstCol}
+\textbf{Endpoint} & \textbf{Method} & \textbf{Parameters} & \textbf{Description} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\texttt{/api/promotions/active} & GET & None & Return active product discounts, category discounts, flash sales, and coupons \\
+\hline
+\end{longtable}
+
+% ----------------------------------------------------------------------------
+% DESIGN ACTIVITY
+% ----------------------------------------------------------------------------
+
+\section{Design Activity}
+\label{sec:design-activity}
+
+\subsection{Sequence Diagrams}
+
+\noindent The following figures present only the most important sequence diagrams for Sprint~1. They focus on the authentication and catalog flows that form the base of the e-platform.
+
+\subsubsection{Backend}
+
+Figure~\ref{fig:s1-backend-login} shows the backend login flow, from request validation to token generation and refresh-token persistence.
+\begin{figure}[H]
+    \centering
+    \hspace*{-0.09\linewidth}
+    \includegraphics[width=1.08\linewidth]{s1-backend-login.png}
+    \caption{Backend login flow}
+    \label{fig:s1-backend-login}
+\end{figure}
+Figure~\ref{fig:s1-backend-product-list} shows how the backend returns the product list with filters, pagination, and resolved promotional prices.
+
+\begin{figure}[H]
+    \centering
+    \hspace*{-0.09\linewidth}
+    \includegraphics[width=1.08\linewidth]{s1-backend-product-list.png}
+    \caption{Product list flow}
+    \label{fig:s1-backend-product-list}
+\end{figure}
+
+\subsubsection{Frontend }
+
+Figure~\ref{fig:s1-frontend-login} shows the frontend login interaction, from form submission to authenticated navigation.
+
+\begin{figure}[H]
+    \centering
+    \hspace*{-0.09\linewidth}
+    \includegraphics[width=1.08\linewidth]{s1-frontend-login.png}
+    \caption{Frontend login flow}
+    \label{fig:s1-frontend-login}
+\end{figure}
+
+Figure~\ref{fig:s1-frontend-product-search} shows the frontend catalog search and filtering flow used by visitors to browse products.
+
+\begin{figure}[H]
+    \centering
+    \hspace*{-0.09\linewidth}
+    \includegraphics[width=1.18\linewidth]{s1-frontend-product-search.png}
+    \caption{Product search flow}
+    \label{fig:s1-frontend-product-search}
+\end{figure}
+
+\subsection{Class Diagrams}
+
+
+
+Figure~\ref{fig:s1-controllers-layer} presents the Sprint~1 controller classes and the endpoint handlers used by the implemented features.
+
+\reportfigure{0.98\textwidth}{s1-controllers-layer.png}{Sprint~1 controller class diagram}{fig:s1-controllers-layer}{Export this image from \texttt{rapport/chapter2-3-4-sprint-layered-class-diagrams.md}.}
+
+Figure~\ref{fig:s1-services-layer} presents the Sprint~1 service classes and the business methods used for authentication, profile management, catalog browsing, taxonomy loading, and active promotion pricing.
+
+\reportfigure{0.78\textwidth}{s1-services-layer.png}{Sprint~1 service class diagram}{fig:s1-services-layer}{Export this image from \texttt{rapport/chapter2-3-4-sprint-layered-class-diagrams.md}.}
+
+Figure~\ref{fig:s1-repositories-layer} presents the Sprint~1 repository classes and entities used to access user, product, category, and brand data.
+
+\reportfigure{0.80\textwidth}{s1-repositories-layer.png}{Sprint~1 repository class diagram}{fig:s1-repositories-layer}{Export this image from \texttt{rapport/chapter2-3-4-sprint-layered-class-diagrams.md}.}
+
+% ----------------------------------------------------------------------------
+% CODING ACTIVITY
+% ----------------------------------------------------------------------------
+
+\section{Coding Activity}
+
+Figure~\ref{fig:code-docker-compose} presents the \texttt{docker-compose.yml} file used to start the frontend, backend, PostgreSQL, and pgAdmin services together.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{code-docker-compose.png}
+    \caption{Docker Compose}
+    \label{fig:code-docker-compose}
+\end{figure}
+
+Figure~\ref{fig:code-dockerfile} presents a Dockerfile used to build an application image by copying the source files, installing dependencies, and defining the startup command.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.51\textwidth]{code-dockerfile.png}
+    \caption{Dockerfile}
+    \label{fig:code-dockerfile}
+\end{figure}
+
+Figure~\ref{fig:code-env} shows the environment configuration file used to check the database URL (Uniform Resource Locator), JWT (JSON Web Token) secrets, and email settings before the server starts.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{code-env-config.png}
+    \caption{Environment config}
+    \label{fig:code-env}
+\end{figure}
+
+
+
+% ----------------------------------------------------------------------------
+% REALIZATION ACTIVITY
+% ----------------------------------------------------------------------------
+
+\section{Realization Activity}
+
+\subsection{Website Screens}
+
+Figure~\ref{fig:s1-login-page} presents the login page, accessible at \url{http://localhost:3000/login}.
+
+\reporturlfigure{1.08\textwidth}{screen-login.png}{Sprint~1 login page}{fig:s1-login-page}{Export the Sprint~1 login page here.}{http://localhost:3000/login}
+
+Figure~\ref{fig:s1-register-page} presents the registration page, accessible at \url{http://localhost:3000/register}.
+
+\reporturlfigure{1.08\textwidth}{screen-register.png}{Sprint~1 registration page}{fig:s1-register-page}{Export the Sprint~1 registration page here.}{http://localhost:3000/register}
+
+
+
+Figure~\ref{fig:s1-product-listing-page} presents the product listing page, accessible at \url{http://localhost:3000/product-page}.
+
+\reporturlfigure{0.98\textwidth}{screen-product-listing.png}{Sprint~1 product listing page}{fig:s1-product-listing-page}{Export the Sprint~1 product listing page here.}{http://localhost:3000/product-page}
+
+Figure~\ref{fig:s1-product-detail-page} presents the product detail page, accessible at \url{http://localhost:3000/product-page}.
+
+\reporturlfigure{0.98\textwidth}{screen-product-detail.png}{Sprint~1 product detail page}{fig:s1-product-detail-page}{Export the Sprint~1 product detail page here.}{http://localhost:3000/product-page}
+
+Figure~\ref{fig:s1-search-filters} presents the search and filtering controls, accessible at \url{http://localhost:3000/product-page}.
+
+\reporturlfigure{0.82\textwidth}{screen-search-filters.png}{Sprint~1 search and filtering page}{fig:s1-search-filters}{Export the Sprint~1 search and filtering page here.}{http://localhost:3000/product-page}
+
+\subsection{Testing Validation}
+
+Figure~\ref{fig:s1-postman-register} presents the Postman validation of the registration endpoint.
+
+\reportfigure{0.78\textwidth}{vertopal_c2a19ad91d814503ad6eefd55ac22ae8/media/postman-register.png}{Postman validation of the registration endpoint}{fig:s1-postman-register}{Export the Sprint~1 registration Postman capture here.}
+
+Figure~\ref{fig:s1-postman-login} presents the Postman validation of the login endpoint.
+
+\reportfigure{0.90\textwidth}{vertopal_c2a19ad91d814503ad6eefd55ac22ae8/media/postman-login.png}{Postman validation of the login endpoint}{fig:s1-postman-login}{Export the Sprint~1 login Postman capture here.}
+
+Figure~\ref{fig:s1-test-products} presents the Postman validation of the product search endpoint.
+
+\reportfigure{0.90\textwidth}{postman-products.png}{Postman validation of the product search endpoint}{fig:s1-test-products}{Export the Sprint~1 product search Postman capture here.}
+
+% ----------------------------------------------------------------------------
+% RETROSPECTIVE
+% ----------------------------------------------------------------------------
+
+
+
+% ----------------------------------------------------------------------------
+% CONCLUSION
+% ----------------------------------------------------------------------------
+
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+
+This first sprint established a solid technical foundation and delivered the first working features of the platform. The environment setup is now complete, the database structure is in place, and the main user flows for account management and catalog browsing are working.
+
+We also validated the integration between the frontend, backend, and database layers, while putting the main security mechanisms in place. This gives us a solid base for Sprint~2, where we will add shopping cart management, order processing, and online payment.
+
+
+
+
+\ifdefined\FULLREPORT\else
+\end{document}
+\fi

@@ -1,0 +1,76 @@
+@startuml
+top to bottom direction
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+package "Pages" as PagesPkg {
+  class ProductsPage <<Page>> {
+    +loadProducts()
+    +applyFilters()
+    +changePage()
+    +openProduct()
+  }
+
+  class ProductDetailPage <<Page>> {
+    +loadProduct()
+  }
+}
+
+package "Hooks" as HooksPkg {
+  class useProducts <<Hook>> {
+    +fetchProducts(filters)
+    +refetch()
+  }
+
+  class useCategories <<Hook>> {
+    +fetchCategories()
+    +refetch()
+  }
+
+  class useBrands <<Hook>> {
+    +fetchBrands()
+    +refetch()
+  }
+}
+
+package "Services" as ServicesPkg {
+  class ProductService <<Service>> {
+    +getAll() : GET /products
+    +getById() : GET /products/:id
+  }
+
+  class CategoryService <<Service>> {
+    +getAll() : GET /categories
+    +getAllTree() : GET /categories/tree
+  }
+
+  class BrandService <<Service>> {
+    +getAll() : GET /brands
+    +getById() : GET /brands/:id
+  }
+
+  class PromotionService <<Service>> {
+    +getActivePromotions() : GET /promotions/active
+  }
+}
+
+ProductsPage --> useProducts
+ProductsPage --> useCategories
+ProductsPage --> useBrands
+ProductsPage --> PromotionService
+ProductDetailPage --> ProductService
+useProducts --> ProductService
+useCategories --> CategoryService
+useBrands --> BrandService
+
+ProductsPage -[hidden]right-> ProductDetailPage
+useProducts -[hidden]right-> useCategories
+useCategories -[hidden]right-> useBrands
+ProductService -[hidden]right-> CategoryService
+CategoryService -[hidden]right-> BrandService
+CategoryService -[hidden]down-> PromotionService
+
+PagesPkg -[hidden]down-> HooksPkg
+HooksPkg -[hidden]down-> ServicesPkg
+@enduml

@@ -8,7 +8,7 @@ const SOFFLEX_API_KEY =
   process.env.SOFFLEX_API_KEY ||
   "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
 
-const TARGET_MODEL = "deepseek-v3.1:671b-cloud";
+const DEFAULT_MODEL = "qwen3-coder-next:cloud";
 
 const SYSTEM_PROMPT = `You are Oggy, the Sofflex AI Assistant for our e-commerce PC and tech store.
 Rules:
@@ -51,10 +51,43 @@ export class ChatbotService {
   }
 
   async getModels() {
-    return {
-      models: [{ name: TARGET_MODEL }],
-      defaultModel: TARGET_MODEL,
-    };
+    try {
+      const response = await fetch(`${OLLAMA_URL}/api/tags`, {
+        headers: this.buildHeaders(),
+      });
+      if (!response.ok) {
+        throw new Error(`Failed to fetch tags: ${response.status}`);
+      }
+      const data = await response.json() as any;
+      const allModels = data.models || [];
+      
+      const filteredModels = allModels
+        .map((m: any) => m.name)
+        .filter((name: string) => {
+          if (!name) return false;
+          const lower = name.toLowerCase();
+          // Exclude known subscription-only models
+          return !lower.includes("deepseek-v") && 
+                 !lower.includes("gemini") && 
+                 name !== "qwen3.5:cloud";
+        });
+
+      // Ensure the default model is in the list
+      if (!filteredModels.includes(DEFAULT_MODEL)) {
+        filteredModels.unshift(DEFAULT_MODEL);
+      }
+
+      return {
+        models: filteredModels.map((name: string) => ({ name })),
+        defaultModel: DEFAULT_MODEL,
+      };
+    } catch (e) {
+      console.error("Failed to fetch dynamic models, using default:", e);
+      return {
+        models: [{ name: DEFAULT_MODEL }],
+        defaultModel: DEFAULT_MODEL,
+      };
+    }
   }
 
   async sendMessage(params: {
@@ -83,6 +116,8 @@ export class ChatbotService {
     let matchType: "none" | "exact" | "alternative" = "none";
     let finalResponseText = "";
 
+    const targetModel = params.model && params.model.trim() ? params.model.trim() : DEFAULT_MODEL;
+
     try {
       let isDone = false;
       let iterations = 0;
@@ -95,7 +130,7 @@ export class ChatbotService {
           method: "POST",
           headers: this.buildHeaders(),
           body: JSON.stringify({
-            model: TARGET_MODEL,
+            model: targetModel,
             messages,
             tools: [SEARCH_TOOL],
             stream: false,
@@ -164,7 +199,7 @@ export class ChatbotService {
 
       return {
         response: finalResponseText.trim(),
-        model: TARGET_MODEL,
+        model: targetModel,
         sessionId: session.sessionId,
         products: foundProducts,
         appliedFilters: emptyFilters,
@@ -178,5 +213,33 @@ export class ChatbotService {
       console.error(e);
       throw new AppError("Failed to communicate with AI service", 500);
     }
+  }
+
+  async generateText(params: {
+    prompt: string;
+    system?: string;
+    model?: string;
+  }): Promise<{ response: string }> {
+    const targetModel = params.model && params.model.trim() ? params.model.trim() : DEFAULT_MODEL;
+
+    const response = await fetch(`${OLLAMA_URL}/api/generate`, {
+      method: "POST",
+      headers: this.buildHeaders(),
+      body: JSON.stringify({
+        model: targetModel,
+        system: params.system || "You are a professional copywriter.",
+        prompt: params.prompt,
+        stream: false,
+      }),
+    });
+
+    if (!response.ok) {
+      throw new Error(`AI generate returned status ${response.status}`);
+    }
+
+    const data = (await response.json()) as any;
+    return {
+      response: data.response || "",
+    };
   }
 }

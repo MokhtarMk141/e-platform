@@ -1,0 +1,128 @@
+@startuml
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+package "Pages" {
+  class LoginPage <<Page>> {
+    +handleLogin()
+    +handleForgotPassword()
+    +handleResetPassword()
+  }
+
+  class ProductsPage <<Page>> {
+    +loadProducts()
+    +applySearch()
+    +applyFilters()
+    +changePage()
+  }
+
+  class ProductDetailPage <<Page>> {
+    +loadProduct()
+  }
+}
+
+package "Hooks and Store" {
+  class useAuthStore <<Hook>> {
+    +login(credentials)
+    +register(credentials)
+    +logout()
+    +syncAuth()
+  }
+
+  class useProducts <<Hook>> {
+    +fetchProducts(filters)
+    +refetch()
+  }
+}
+
+package "Services" {
+  class AuthService <<Service>> {
+    +login(credentials)
+    +register(credentials)
+    +refreshToken()
+    +forgotPassword(data)
+    +resetPassword(data)
+    +getToken()
+    +getUser()
+  }
+
+  class ProductService <<Service>> {
+    +getAll(filters)
+    +getById(id)
+    +create(data)
+    +update(id, data)
+    +delete(id)
+  }
+
+  class CategoryService <<Service>> {
+    +getAll()
+    +getAllTree()
+  }
+
+  class BrandService <<Service>> {
+    +getAll()
+    +getById(id)
+  }
+}
+
+package "Types" {
+  interface User {
+    +id : string
+    +name : string
+    +email : string
+    +phone? : string
+    +role : string
+  }
+
+  interface Category {
+    +id : string
+    +name : string
+    +slug : string
+    +children? : Category[]
+  }
+
+  interface Brand {
+    +id : string
+    +name : string
+    +logoUrl? : string
+  }
+
+  interface Product {
+    +id : string
+    +name : string
+    +description : string | null
+    +price : number
+    +finalPrice : number
+    +sku : string
+    +stock : number
+    +category : Category | null
+    +brand : Brand | null
+  }
+
+  interface ProductFilters {
+    +page? : number
+    +limit? : number
+    +search? : string
+    +categoryId? : string
+    +minPrice? : number[]
+    +maxPrice? : number[]
+    +sortBy? : string
+    +promoOnly? : boolean
+  }
+}
+
+LoginPage --> useAuthStore
+ProductsPage --> useProducts
+ProductsPage --> CategoryService
+ProductsPage --> BrandService
+ProductDetailPage --> ProductService
+
+useAuthStore --> AuthService
+useProducts --> ProductService
+AuthService --> User
+ProductService --> Product
+Product --> Category
+Product --> Brand
+useProducts --> ProductFilters
+@enduml

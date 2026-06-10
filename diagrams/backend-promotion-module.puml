@@ -1,0 +1,67 @@
+@startuml
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+package "Route" {
+  class PromotionRoutes <<API>> {
+    +GET /active
+  }
+}
+
+package "Controller" {
+  class PromotionController <<Controller>> {
+    +getActivePromotions()
+  }
+}
+
+package "Service" {
+  class PromotionService <<Service>> {
+    +getActivePromotions()
+    +resolvePricingForProducts(products)
+    +resolvePricingForProduct(product)
+  }
+}
+
+package "Entities" {
+  class ProductDiscount <<Entity>> {
+    +id
+    +productId
+    +discountType
+    +discountValue
+    +isActive
+  }
+
+  class CategoryDiscount <<Entity>> {
+    +id
+    +categoryId
+    +discountType
+    +discountValue
+    +isActive
+  }
+
+  class FlashSale <<Entity>> {
+    +id
+    +name
+    +discountType
+    +discountValue
+    +isActive
+  }
+
+  class Coupon <<Entity>> {
+    +id
+    +code
+    +discountType
+    +discountValue
+    +isActive
+  }
+}
+
+PromotionRoutes --> PromotionController
+PromotionController --> PromotionService
+PromotionService --> ProductDiscount
+PromotionService --> CategoryDiscount
+PromotionService --> FlashSale
+PromotionService --> Coupon
+@enduml

@@ -1,0 +1,42 @@
+@startuml
+top to bottom direction
+skinparam shadowing false
+skinparam defaultTextAlignment center
+
+node "Developer Computer" {
+  artifact ".env file\n(local only)" as EnvFile
+  node "Web Browser" as Browser
+  component "Docker Compose" as Compose
+}
+
+node "Docker Runtime" {
+  node "Container: ecommerce-frontend\nPort 3000" as FrontendContainer
+  node "Container: ecommerce-backend\nPort 5000" as BackendContainer
+  node "Container: ecommerce-db\nHost 5433 -> 5432" as DbContainer {
+    database "Database: ecommerce_db\nEngine: PostgreSQL" as EcommerceDb
+  }
+  node "Container: ecommerce-pgadmin\nPort 8080" as PgAdminContainer
+}
+
+cloud "External Services" {
+  component "Stripe" as Stripe
+  component "Email Service" as EmailService
+  component "AI Service" as AIService
+}
+
+Compose --> FrontendContainer : start
+Compose --> BackendContainer : start
+Compose --> DbContainer : start
+Compose --> PgAdminContainer : start
+
+EnvFile ..> FrontendContainer : public variables
+EnvFile ..> BackendContainer : secret variables
+
+Browser --> FrontendContainer : http://localhost:3000
+FrontendContainer --> BackendContainer : HTTP /api
+BackendContainer --> EcommerceDb : Prisma queries
+PgAdminContainer --> EcommerceDb : admin access
+BackendContainer --> Stripe : payment calls
+BackendContainer --> EmailService : email sending
+BackendContainer --> AIService : AI requests
+@enduml

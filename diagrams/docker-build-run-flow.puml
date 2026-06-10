@@ -1,0 +1,16 @@
+@startuml
+start
+:Read backend Dockerfile\nand frontend Dockerfile;
+:Copy project files\nand install packages;
+:Package the apps;
+:Build the backend image\nand the frontend image;
+:Read docker-compose.yml;
+:Create the shared network\nand the named volumes;
+:Start ecommerce-db\nand ecommerce-pgadmin;
+:Wait until PostgreSQL is ready;
+:Start ecommerce-backend;
+:Run Prisma generate\nand Prisma deploy;
+:Start ecommerce-frontend;
+:Open the platform in the browser;
+stop
+@enduml

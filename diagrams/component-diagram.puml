@@ -1,0 +1,36 @@
+@startuml
+left to right direction
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam defaultTextAlignment center
+
+package "Project Repository" {
+  folder "backend/" as BackendFolder
+  folder "frontend/" as FrontendFolder
+  folder "pgadmin/" as PgAdminFolder
+
+  file ".gitignore" as GitIgnoreFile
+  file "README.md" as ReadmeFile
+  file "docker-compose.yml" as ComposeFile
+  file "package-lock.json" as LockFile
+  file "package.json" as PackageFile
+  file "postcss.config.js" as PostcssFile
+}
+
+artifact ".env file\n(local only)" as EnvFile
+
+ComposeFile --> BackendFolder : build and run
+ComposeFile --> FrontendFolder : build and run
+ComposeFile --> PgAdminFolder : load config
+ComposeFile ..> EnvFile : read values
+
+PackageFile ..> BackendFolder : project scripts
+PackageFile ..> FrontendFolder : project scripts
+LockFile ..> BackendFolder : locked packages
+LockFile ..> FrontendFolder : locked packages
+PostcssFile ..> FrontendFolder : style setup
+ReadmeFile ..> ComposeFile : start steps
+GitIgnoreFile ..> EnvFile : keep local only
+
+FrontendFolder --> BackendFolder : API calls
+@enduml

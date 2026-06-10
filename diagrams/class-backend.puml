@@ -1,0 +1,99 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+class User {
+  +id : String
+  +name : String
+  +email : String
+  +password : String
+  +role : UserRole
+  +phone : String?
+}
+
+class RefreshToken {
+  +id : String
+  +token : String
+  +userId : String
+  +expiresAt : DateTime
+  +revoked : Boolean
+}
+
+class PasswordResetToken {
+  +id : String
+  +token : String
+  +userId : String
+  +expiresAt : DateTime
+}
+
+class Category {
+  +id : String
+  +name : String
+  +slug : String
+  +description : String?
+  +parentId : String?
+}
+
+class Brand {
+  +id : String
+  +name : String
+  +description : String?
+  +logoUrl : String?
+}
+
+class Product {
+  +id : String
+  +name : String
+  +description : String?
+  +price : Float
+  +sku : String
+  +stock : Int
+  +imageUrl : String?
+  +categoryId : String?
+  +brandId : String?
+}
+
+class ProductDiscount {
+  +id : String
+  +productId : String
+  +discountType : PromotionDiscountType
+  +discountValue : Float
+  +isActive : Boolean
+}
+
+class CategoryDiscount {
+  +id : String
+  +categoryId : String
+  +discountType : PromotionDiscountType
+  +discountValue : Float
+  +isActive : Boolean
+}
+
+class FlashSale {
+  +id : String
+  +name : String
+  +discountType : PromotionDiscountType
+  +discountValue : Float
+  +isActive : Boolean
+}
+
+enum UserRole {
+  CUSTOMER
+  ADMIN
+}
+
+enum PromotionDiscountType {
+  PERCENTAGE
+  FIXED
+}
+
+User --> UserRole
+User "1" --> "0..*" RefreshToken
+User "1" --> "0..*" PasswordResetToken
+Category "0..1" --> "0..*" Category : parent / children
+Brand "1" <-- "0..*" Product
+Category "1" <-- "0..*" Product
+Product "1" --> "0..*" ProductDiscount
+Category "1" --> "0..*" CategoryDiscount
+FlashSale --> "0..*" Product : sale products
+@enduml

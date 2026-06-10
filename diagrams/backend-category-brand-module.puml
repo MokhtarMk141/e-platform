@@ -1,0 +1,103 @@
+@startuml
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+package "Routes" {
+  class CategoryRoutes <<API>> {
+    +GET /
+    +GET /tree
+    +GET /:id
+  }
+
+  class BrandRoutes <<API>> {
+    +GET /
+    +GET /:id
+  }
+}
+
+package "Controllers" {
+  class CategoryController <<Controller>> {
+    +getAll()
+    +getTree()
+    +getById()
+  }
+
+  class BrandController <<Controller>> {
+    +getAll()
+    +getById()
+  }
+}
+
+package "DTOs" {
+  class CategoryResponseDto <<DTO>> {
+    +id
+    +name
+    +slug
+    +description
+    +children
+  }
+
+  class BrandResponseDto <<DTO>> {
+    +id
+    +name
+    +description
+    +logoUrl
+  }
+}
+
+package "Services" {
+  class CategoryService <<Service>> {
+    +getAllCategories()
+    +getCategoryTree()
+    +getCategoryById(id)
+  }
+
+  class BrandService <<Service>> {
+    +getAllBrands()
+    +getBrandById(id)
+  }
+}
+
+package "Repositories" {
+  class CategoryRepository <<Repository>> {
+    +findAll()
+    +findTree()
+    +findById(id)
+  }
+
+  class BrandRepository <<Repository>> {
+    +findAll()
+    +findById(id)
+  }
+}
+
+package "Entities" {
+  class Category <<Entity>> {
+    +id
+    +name
+    +slug
+    +description
+    +parentId
+  }
+
+  class Brand <<Entity>> {
+    +id
+    +name
+    +description
+    +logoUrl
+  }
+}
+
+CategoryRoutes --> CategoryController
+BrandRoutes --> BrandController
+CategoryController --> CategoryService
+BrandController --> BrandService
+CategoryService --> CategoryRepository
+BrandService --> BrandRepository
+CategoryService --> CategoryResponseDto
+BrandService --> BrandResponseDto
+CategoryService --> Category
+BrandService --> Brand
+@enduml

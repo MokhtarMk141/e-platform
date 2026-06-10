@@ -1,12 +1,11 @@
 'use client'
 
 import { useMemo, useState, Suspense } from 'react'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { useProducts } from '@/hooks/useProducts'
 import { useCategories } from '@/hooks/useCategories'
 import { useCart } from '@/hooks/useCart'
-import { useAuthStore } from '@/hooks/useAuth'
 import type { Product } from '@/types/product.types'
 import { getProductFinalPrice, productHasDiscount } from '@/lib/product-pricing'
 import MegaMenu from '../mega-menu/megaMenu';
@@ -210,7 +209,7 @@ function PagBtn({ children, onClick, disabled, active }: {
 }
 
 function GridCard({ product, wished, onWish, delay }: {
-  product: any; wished: boolean; onWish: () => void; delay: number
+  product: Product; wished: boolean; onWish: () => void; delay: number
 }) {
   const [hovered, setHovered] = useState(false)
   const { addItem } = useCart()
@@ -411,7 +410,7 @@ function GridCard({ product, wished, onWish, delay }: {
 }
 
 function ListCard({ product, wished, onWish, delay }: {
-  product: any; wished: boolean; onWish: () => void; delay: number
+  product: Product; wished: boolean; onWish: () => void; delay: number
 }) {
   const [hovered, setHovered] = useState(false)
   const { addItem } = useCart()
@@ -568,6 +567,8 @@ function ProductsPageInner() {
     () => categories.filter((category) => (category.productCount ?? 0) > 0),
     [categories]
   )
+  const requestedPromo = searchParams.get('promo')?.toLowerCase() ?? undefined
+  const isPromoPage = requestedPromo === 'active' || requestedPromo === '1' || requestedPromo === 'true'
   const requestedCategoryId = searchParams.get('category') ?? undefined
   const requestedCategorySlug = searchParams.get('categorySlug')?.toLowerCase() ?? undefined
   const requestedCategoryKey = searchParams.get('categoryKey')?.toLowerCase() ?? undefined
@@ -595,6 +596,7 @@ function ProductsPageInner() {
   const { products: filterCatalogProducts } = useProducts({
     categoryId: activeCategory,
     limit: 100,
+    promoOnly: isPromoPage,
   })
   const availableBrands = useMemo(() => getBrandOptions(filterCatalogProducts), [filterCatalogProducts])
   const availableFeatures = useMemo(() => getFeatureOptions(filterCatalogProducts), [filterCatalogProducts])
@@ -615,9 +617,10 @@ function ProductsPageInner() {
       minPrice: minPrice.length > 0 ? minPrice : undefined,
       maxPrice: maxPrice.length > 0 ? maxPrice : undefined,
       search: searchTerms.length > 0 ? searchTerms.join(',') : undefined,
+      promoOnly: isPromoPage,
       sortBy: SORT_BY_INDEX[sortIndex] ?? 'featured',
     }
-  }, [activeCategory, currentPage, selectedBrands, selectedFeatures, selectedPrices, sortIndex])
+  }, [activeCategory, currentPage, isPromoPage, selectedBrands, selectedFeatures, selectedPrices, sortIndex])
 
   const { products, total, loading, error, refetch } = useProducts(filters)
 
@@ -648,9 +651,18 @@ function ProductsPageInner() {
     handleCategoryChange(undefined)
   }
 
-  const categoryName = activeCategory
-    ? storefrontCategories.find(c => c.id === activeCategory)?.name?.toUpperCase() ?? 'Products'
-    : 'Store Front'
+  const activeCategoryName = activeCategory
+    ? storefrontCategories.find(c => c.id === activeCategory)?.name ?? 'Products'
+    : null
+  const categoryName = isPromoPage
+    ? activeCategoryName ? `${activeCategoryName.toUpperCase()} PROMOS` : 'PROMO PRODUCTS'
+    : activeCategoryName?.toUpperCase() ?? 'Store Front'
+  const categoryDescription = isPromoPage
+    ? activeCategoryName
+      ? `Browse every discounted ${activeCategoryName.toLowerCase()} item with an active promotion running right now.`
+      : 'Browse every product that currently has an active promotion, flash sale, or discount.'
+    : `Exploration without limits. Power your setup with our world-class selection of ${categoryName.toLowerCase()}.`
+  const categoryTabs = [{ id: undefined, name: isPromoPage ? 'All Deals' : 'All Collection' }, ...storefrontCategories]
 
   return (
     <div style={{
@@ -710,7 +722,7 @@ function ProductsPageInner() {
             display: 'flex', alignItems: 'center', gap: 12,
           }}>
             <span style={{ width: 30, height: 2, background: 'var(--brand-red)', borderRadius: 2 }} />
-            Premium Performance Hardware
+            {isPromoPage ? 'Live Promotions' : 'Premium Performance Hardware'}
           </div>
 
           <h1 style={{
@@ -725,7 +737,7 @@ function ProductsPageInner() {
             margin: '20px 0 0', fontSize: 16, color: 'var(--text-muted)',
             fontFamily: "'DM Sans', sans-serif", fontWeight: 500, maxWidth: 500,
           }}>
-            Exploration without limits. Power your setup with our world-class selection of {categoryName.toLowerCase()}.
+            {categoryDescription}
           </p>
         </div>
       </div>
@@ -737,7 +749,7 @@ function ProductsPageInner() {
         boxShadow: '0 4px 20px rgba(0,0,0,0.02)',
       }}>
         <div style={{ maxWidth: 1400, margin: '0 auto', display: 'flex', gap: 8, alignItems: 'center' }}>
-          {[{ id: undefined, name: 'All Collection' }, ...storefrontCategories].map(cat => {
+          {categoryTabs.map(cat => {
             const isActive = activeCategory === cat.id
             return (
               <button
@@ -935,10 +947,12 @@ function ProductsPageInner() {
                 color: 'var(--text-muted)', fontSize: 15, fontWeight: 600, marginBottom: 24,
                 fontFamily: "'Plus Jakarta Sans', sans-serif",
               }}>
-                We couldn't find any products matching your selection.
+                {isPromoPage
+                  ? "We couldn't find any active promo products matching your selection."
+                  : "We couldn't find any products matching your selection."}
               </p>
               <button
-                onClick={() => handleCategoryChange(undefined)}
+                onClick={resetAllFilters}
                 style={{
                   color: 'var(--brand-red)', background: 'var(--background)', border: '1.5px solid var(--brand-red)',
                   padding: '12px 28px', fontSize: 14, cursor: 'pointer', borderRadius: 12,
@@ -946,7 +960,7 @@ function ProductsPageInner() {
                   boxShadow: '0 4px 12px rgba(255,40,0,0.1)',
                 }}
               >
-                Clear All Filters
+                {isPromoPage ? 'View All Promo Products' : 'Clear All Filters'}
               </button>
             </div>
           ) : (

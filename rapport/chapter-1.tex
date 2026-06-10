@@ -1,0 +1,124 @@
+\ifdefined\FULLREPORT\else
+\documentclass[12pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french,english]{babel}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{tikz}
+\geometry{margin=1in}
+
+\usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric}
+
+\begin{document}
+\fi
+
+% ============================================================
+%  PAGE DE GARDE – Mémoire de Mastère Professionnel
+%  ISET Sfax – Département Informatique
+%  Auteurs : Bessem Naifer & Mokthar Mkaouar
+%  Soutenance : 18 juin 2026
+% ============================================================
+
+\thispagestyle{empty}
+
+% ------ outer border (thick frame around the whole page) ----
+\begin{tikzpicture}[remember picture, overlay]
+  \draw[line width=3pt]
+    ([xshift=15pt, yshift=-15pt] current page.north west)
+    rectangle
+    ([xshift=-15pt, yshift=15pt] current page.south east);
+\end{tikzpicture}
+
+% ------ top header block --------------------------------
+\vspace*{-0.5cm}
+\noindent
+\begin{minipage}[t]{0.20\textwidth}
+  \centering
+  % ISET Sfax logo – include if the file exists, otherwise show a placeholder box
+  \IfFileExists{iset_logo.png}{%
+    \includegraphics[width=2.8cm]{iset_logo.png}%
+  }{%
+    \fbox{\parbox[c][2.8cm][c]{2.8cm}{\centering\small Logo\\ISET Sfax}}%
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.76\textwidth}
+  \raggedright
+  \textbf{République Tunisienne}\\[2pt]
+  \textbf{Ministère de l'Enseignement Supérieur et de la Recherche Scientifique}\\[2pt]
+  \textbf{Direction Générale des Etudes Technologiques}\\[2pt]
+  \textbf{Institut Supérieur des Etudes Technologiques de Sfax}\\[2pt]
+  \textbf{Département : Informatique}
+\end{minipage}
+
+\vspace{1.2cm}
+\begin{center}
+  \rule{\linewidth}{0.8pt}
+\end{center}
+
+% ------ degree type ------------------------------------
+\vspace{0.6cm}
+\begin{center}
+  {\LARGE\bfseries MÉMOIRE DE MASTÈRE PROFESSIONNEL}
+\end{center}
+
+\vspace{0.5cm}
+\begin{center}
+  \textit{En vue de l'obtention du Diplôme National du}\\[4pt]
+  \textbf{Mastère Professionnel en Développement des Systèmes Informatiques et Réseaux}\\[4pt]
+  \textbf{Option : Génie Logiciel et Nouvelles Technologies}
+\end{center}
+
+% ------ subject ----------------------------------------
+\vspace{0.8cm}
+\begin{center}
+  \textit{Intitulé}
+\end{center}
+
+\vspace{0.3cm}
+\begin{center}
+  \fbox{%
+    \parbox{0.85\textwidth}{%
+      \centering\vspace{0.3cm}
+      {\Large\bfseries\itshape Plateforme E-Commerce Intelligente avec IA}
+      \vspace{0.3cm}
+    }%
+  }
+\end{center}
+
+% ------ authors ----------------------------------------
+\vspace{0.8cm}
+\begin{center}
+  \textit{Élaboré par}\\[0.4cm]
+  {\large\bfseries Bessem NAIFER \quad \& \quad Mokthar MKAOUAR}
+\end{center}
+
+% ------ jury -------------------------------------------
+\vspace{0.8cm}
+\begin{center}
+  \textit{Présenté le 18 / 06 / 2026 devant la commission de jury}
+\end{center}
+
+\vspace{0.4cm}
+\begin{center}
+  \begin{tabular}{@{}lll@{}}
+    M.   & Borchani Anis    & Président               \\[4pt]
+    Mme  & Hariz Sawssen    & Rapporteur              \\[4pt]
+    M.   & Masmoudi Nissen  & Encadrant académique    \\[4pt]
+    M.   & Kammoun Anis     & Encadrant professionnel \\
+  \end{tabular}
+\end{center}
+
+% ------ bottom footer ----------------------------------
+\vfill
+\begin{center}
+  \rule{\linewidth}{0.5pt}\\[0.4cm]
+  {\large\bfseries Année Universitaire 2025 / 2026}
+\end{center}
+
+\clearpage
+
+\ifdefined\FULLREPORT\else
+\end{document}
+\fi

@@ -1,0 +1,88 @@
+@startuml
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+package "Routes" {
+  class ProductRoutes <<API>> {
+    +GET /
+    +GET /:id
+  }
+}
+
+package "Controller" {
+  class ProductController <<Controller>> {
+    +getAll()
+    +getById()
+  }
+}
+
+package "DTO" {
+  class ProductResponseDto <<DTO>> {
+    +id
+    +name
+    +price
+    +finalPrice
+    +discountLabel
+    +stock
+    +category
+    +brand
+  }
+}
+
+package "Services" {
+  class ProductService <<Service>> {
+    +getAllProducts(params)
+    +getProductById(id)
+  }
+
+  class PromotionService <<Service>> {
+    +resolvePricingForProducts(products)
+    +resolvePricingForProduct(product)
+  }
+}
+
+package "Repository" {
+  class ProductRepository <<Repository>> {
+    +findAll(params)
+    +findById(id)
+    +count(params)
+  }
+}
+
+package "Entities" {
+  class Product <<Entity>> {
+    +id
+    +name
+    +description
+    +price
+    +sku
+    +stock
+    +imageUrl
+    +categoryId
+    +brandId
+  }
+
+  class Category <<Entity>> {
+    +id
+    +name
+    +slug
+  }
+
+  class Brand <<Entity>> {
+    +id
+    +name
+    +logoUrl
+  }
+}
+
+ProductRoutes --> ProductController
+ProductController --> ProductService
+ProductService --> ProductRepository
+ProductService --> PromotionService
+ProductService --> ProductResponseDto
+ProductService --> Product
+Product --> Category
+Product --> Brand
+@enduml

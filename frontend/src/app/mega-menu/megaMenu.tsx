@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import logoimg from "../../../public/website_logo.png";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -125,29 +125,23 @@ const menus = {
 
 };
 
-const navLinks = ["HOME", "PC", "ACCESSORIES", "COMPONENTS"];
+const navLinks = ["HOME", "PROMOS", "PC", "ACCESSORIES", "COMPONENTS"];
 
 type MenuKey = "PC" | "ACCESSORIES" | "COMPONENTS";
-
-const toCategorySlug = (label: string) =>
-  label
-    .replace(/\(.*?\)/g, "")
-    .replace(/&/g, " and ")
-    .replace(/[^a-zA-Z0-9\s-]/g, "")
-    .trim()
-    .toLowerCase()
-    .replace(/\s+/g, "-");
 
 export default function MegaMenu() {
   const router = useRouter();
   const [active, setActive] = useState<MenuKey | null>(null);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(
+    () => () => undefined,
+    () => true,
+    () => false
+  );
   const [categoryTree, setCategoryTree] = useState<Category[]>([]);
   const { cart, toggleCart, resetCart } = useCart();
   const { isAuthenticated, user, logout } = useAuthStore();
 
   useEffect(() => {
-    setMounted(true);
     const fetchTree = async () => {
       try {
         const res = await CategoryService.getAllTree();
@@ -482,13 +476,13 @@ export default function MegaMenu() {
           gap: 0,
         }}>
       
-          <a href="/" style={{ display: "flex", alignItems: "center", textDecoration: "none", flexShrink: 0, marginRight: 24 }}>
+          <Link href="/" style={{ display: "flex", alignItems: "center", textDecoration: "none", flexShrink: 0, marginRight: 24 }}>
             <img
               src={logoimg.src}
               alt="Website logo"
               style={{ maxHeight: 32, maxWidth: 180, objectFit: "contain", filter: "var(--foreground) === '#ffffff' ? 'invert(1)' : 'none'" }}
             />
-          </a>
+          </Link>
 
           {/* Slim divider */}
           <div style={{ width: 1, height: 20, background: "var(--border)", marginRight: 16 }} />
@@ -509,12 +503,26 @@ export default function MegaMenu() {
                   </Link>
                 );
               }
-              const isOpen = active === link;
+              if (link === "PROMOS") {
+                return (
+                  <Link
+                    key={link}
+                    href="/product-page?promo=active"
+                    className="nav-btn"
+                    style={{ textDecoration: 'none' }}
+                    onMouseEnter={() => setActive(null)}
+                  >
+                    PROMOS
+                  </Link>
+                );
+              }
+              const menuLink = link as MenuKey;
+              const isOpen = active === menuLink;
               return (
                 <button
                   key={link}
                    className={`nav-btn${isOpen ? " open" : ""}`}
-                  onMouseEnter={() => setActive(link)}
+                  onMouseEnter={() => setActive(menuLink)}
                 >
                   {link}
                   <svg

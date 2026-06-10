@@ -103,6 +103,7 @@ export interface ProductFilters {
   minPrice?: number | Array<number | null>
   maxPrice?: number | Array<number | null>
   search?: string
+  promoOnly?: boolean
   sortBy?: 'featured' | 'price_asc' | 'price_desc' | 'newest'
 }
 

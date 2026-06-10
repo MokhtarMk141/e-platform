@@ -23,12 +23,13 @@ export interface ProductQueryParams {
   minPrice?: Array<number | undefined>;
   maxPrice?: Array<number | undefined>;
   search?: string;
+  promoOnly?: boolean;
   sortBy?: ProductSortBy;
 }
 
 export class ProductRepository {
   private buildWhere(params?: ProductQueryParams): Prisma.ProductWhereInput | undefined {
-    const { categoryId, minPrice = [], maxPrice = [], search } = params ?? {};
+    const { categoryId, minPrice = [], maxPrice = [], search, promoOnly } = params ?? {};
     const andConditions: Prisma.ProductWhereInput[] = [];
 
     if (categoryId) {
@@ -79,6 +80,25 @@ export class ProductRepository {
           { category: { is: { name: { contains: term, mode: "insensitive" } } } },
           { brand: { name: { contains: term, mode: "insensitive" } } },
         ]),
+      });
+    }
+
+    if (promoOnly) {
+      const now = new Date();
+      const activePromotionWindow = {
+        isActive: true,
+        AND: [
+          { OR: [{ startDate: null }, { startDate: { lte: now } }] },
+          { OR: [{ endDate: null }, { endDate: { gte: now } }] },
+        ],
+      };
+
+      andConditions.push({
+        OR: [
+          { productDiscounts: { some: activePromotionWindow } },
+          { flashSaleLinks: { some: { flashSale: activePromotionWindow } } },
+          { category: { is: { categoryDiscounts: { some: activePromotionWindow } } } },
+        ],
       });
     }
 

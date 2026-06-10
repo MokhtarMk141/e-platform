@@ -1,0 +1,303 @@
+@startuml
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+package "API Routes" {
+  class ProductApiRoutes <<API>> {
+    +GET /
+    +GET /:id
+    +POST /
+    +PUT /:id
+    +DELETE /:id
+    +POST /upload-image
+    +POST /generate-content
+  }
+
+  class CategoryApiRoutes <<API>> {
+    +GET /
+    +GET /tree
+    +GET /:id
+    +POST /
+    +PUT /:id
+    +DELETE /:id
+  }
+
+  class BrandApiRoutes <<API>> {
+    +GET /
+    +GET /:id
+    +POST /
+    +PUT /:id
+    +DELETE /:id
+    +POST /upload-logo
+  }
+
+  class PromotionApiRoutes <<API>> {
+    +GET /active
+  }
+}
+
+package "Controllers" {
+  class ProductController <<Controller>> {
+    +getAll()
+    +getById()
+    +create()
+    +update()
+    +delete()
+    +uploadImage()
+    +generateContent()
+  }
+
+  class CategoryController <<Controller>> {
+    +getAll()
+    +getTree()
+    +getById()
+    +create()
+    +update()
+    +delete()
+  }
+
+  class BrandController <<Controller>> {
+    +getAll()
+    +getById()
+    +create()
+    +update()
+    +delete()
+    +uploadLogo()
+  }
+
+  class PromotionController <<Controller>> {
+    +getActivePromotions()
+  }
+}
+
+package "DTOs" {
+  class CreateProductDto <<DTO>> {
+    +name
+    +description
+    +price
+    +sku
+    +stock
+    +imageUrl
+    +categoryId
+    +brandId
+  }
+
+  class UpdateProductDto <<DTO>> {
+    +name
+    +description
+    +price
+    +sku
+    +stock
+    +imageUrl
+    +categoryId
+    +brandId
+  }
+
+  class ProductResponseDto <<DTO>> {
+    +id
+    +name
+    +price
+    +finalPrice
+    +discountLabel
+    +stock
+    +category
+    +brand
+  }
+
+  class CreateCategoryDto <<DTO>> {
+    +name
+    +slug
+    +description
+    +parentId
+  }
+
+  class UpdateCategoryDto <<DTO>> {
+    +name
+    +slug
+    +description
+    +parentId
+  }
+
+  class CategoryResponseDto <<DTO>> {
+    +id
+    +name
+    +slug
+    +description
+    +children
+  }
+
+  class CreateBrandDto <<DTO>> {
+    +name
+    +description
+    +logoUrl
+  }
+
+  class UpdateBrandDto <<DTO>> {
+    +name
+    +description
+    +logoUrl
+  }
+
+  class BrandResponseDto <<DTO>> {
+    +id
+    +name
+    +description
+    +logoUrl
+  }
+}
+
+package "Services" {
+  class ProductService <<Service>> {
+    +getAllProducts(params)
+    +getProductById(id)
+    +createProduct(dto)
+    +updateProduct(id, dto)
+    +deleteProduct(id)
+  }
+
+  class ProductContentService <<Service>> {
+    +generateDescription(dto)
+  }
+
+  class CategoryService <<Service>> {
+    +getAllCategories()
+    +getCategoryTree()
+    +getCategoryById(id)
+    +createCategory(dto)
+    +updateCategory(id, dto)
+    +deleteCategory(id)
+  }
+
+  class BrandService <<Service>> {
+    +getAllBrands()
+    +getBrandById(id)
+    +createBrand(dto)
+    +updateBrand(id, dto)
+    +deleteBrand(id)
+  }
+
+  class PromotionService <<Service>> {
+    +getActivePromotions()
+    +resolvePricingForProduct(product)
+    +resolvePricingForProducts(products)
+  }
+}
+
+package "Repositories" {
+  class ProductRepository <<Repository>> {
+    +findAll(params)
+    +findById(id)
+    +findBySku(sku)
+    +create(data)
+    +update(id, data)
+    +delete(id)
+    +count(params)
+  }
+
+  class CategoryRepository <<Repository>> {
+    +findAll()
+    +findTree()
+    +findById(id)
+    +create(data)
+    +update(id, data)
+    +delete(id)
+  }
+
+  class BrandRepository <<Repository>> {
+    +findAll()
+    +findById(id)
+    +findByName(name)
+    +create(data)
+    +update(id, data)
+    +delete(id)
+  }
+}
+
+package "Entities" {
+  class ProductEntity <<Entity>> {
+    +id
+    +name
+    +description
+    +price
+    +sku
+    +stock
+    +imageUrl
+    +categoryId
+    +brandId
+  }
+
+  class CategoryEntity <<Entity>> {
+    +id
+    +name
+    +slug
+    +description
+    +parentId
+  }
+
+  class Brand <<Entity>> {
+    +id
+    +name
+    +description
+    +logoUrl
+  }
+
+  class ProductDiscount <<Entity>> {
+    +id
+    +productId
+    +discountType
+    +discountValue
+    +isActive
+  }
+
+  class FlashSale <<Entity>> {
+    +id
+    +name
+    +discountType
+    +discountValue
+    +isActive
+  }
+
+  class Coupon <<Entity>> {
+    +id
+    +code
+    +discountType
+    +discountValue
+    +isActive
+  }
+}
+
+ProductApiRoutes --> ProductController
+CategoryApiRoutes --> CategoryController
+BrandApiRoutes --> BrandController
+PromotionApiRoutes --> PromotionController
+
+ProductController --> CreateProductDto
+ProductController --> UpdateProductDto
+ProductController --> ProductResponseDto
+ProductController --> ProductContentService
+CategoryController --> CreateCategoryDto
+CategoryController --> UpdateCategoryDto
+CategoryController --> CategoryResponseDto
+BrandController --> CreateBrandDto
+BrandController --> UpdateBrandDto
+BrandController --> BrandResponseDto
+
+ProductController --> ProductService
+CategoryController --> CategoryService
+BrandController --> BrandService
+PromotionController --> PromotionService
+
+ProductService --> ProductRepository
+ProductService --> PromotionService
+CategoryService --> CategoryRepository
+BrandService --> BrandRepository
+
+ProductService --> ProductEntity
+CategoryService --> CategoryEntity
+BrandService --> Brand
+PromotionService --> ProductDiscount
+PromotionService --> FlashSale
+PromotionService --> Coupon
+@enduml

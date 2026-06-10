@@ -1,0 +1,121 @@
+@startuml
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+package "Routes" {
+  class AuthRoutes <<API>> {
+    +POST /register
+    +POST /login
+    +POST /refresh
+    +POST /logout
+    +POST /logout-all
+    +POST /forgot-password
+    +POST /reset-password
+    +POST /change-password
+  }
+}
+
+package "Controller" {
+  class AuthController <<Controller>> {
+    +register()
+    +login()
+    +refresh()
+    +logout()
+    +logoutAll()
+    +forgotPassword()
+    +resetPassword()
+    +changePassword()
+  }
+}
+
+package "DTOs" {
+  class RegisterDto <<DTO>> {
+    +name
+    +email
+    +password
+    +phone
+  }
+
+  class LoginDto <<DTO>> {
+    +email
+    +password
+  }
+
+  class ForgotPasswordDto <<DTO>> {
+    +email
+  }
+
+  class ResetPasswordDto <<DTO>> {
+    +token
+    +password
+  }
+
+  class ChangePasswordDto <<DTO>> {
+    +currentPassword
+    +newPassword
+    +confirmPassword
+  }
+}
+
+package "Service" {
+  class AuthService <<Service>> {
+    +register(dto)
+    +login(dto)
+    +refreshAccessToken(token)
+    +logout(token)
+    +logoutAll(userId)
+    +forgotPassword(email)
+    +resetPassword(token, password)
+    +changePassword(userId, currentPass, newPass)
+  }
+}
+
+package "Repository" {
+  class UserRepository <<Repository>> {
+    +findByEmail(email)
+    +findById(id)
+    +create(data)
+    +updatePassword(id, password)
+  }
+}
+
+package "Entities" {
+  class User <<Entity>> {
+    +id
+    +name
+    +email
+    +password
+    +phone
+    +role
+  }
+
+  class RefreshToken <<Entity>> {
+    +id
+    +token
+    +userId
+    +expiresAt
+    +revoked
+  }
+
+  class PasswordResetToken <<Entity>> {
+    +id
+    +token
+    +userId
+    +expiresAt
+  }
+}
+
+AuthRoutes --> AuthController
+AuthController --> RegisterDto
+AuthController --> LoginDto
+AuthController --> ForgotPasswordDto
+AuthController --> ResetPasswordDto
+AuthController --> ChangePasswordDto
+AuthController --> AuthService
+AuthService --> UserRepository
+AuthService --> User
+AuthService --> RefreshToken
+AuthService --> PasswordResetToken
+@enduml

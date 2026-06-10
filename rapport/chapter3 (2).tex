@@ -1,0 +1,837 @@
+\ifdefined\FULLREPORT\else
+\documentclass[12pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[french,english]{babel}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{float}
+\usepackage{pdflscape}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{multirow}
+\usepackage{listings}
+\usepackage{tikz}
+\geometry{margin=1in}
+
+\setlength{\parindent}{1.5em}
+\usepackage{indentfirst}
+
+\graphicspath{{./}{./vertopal_c2a19ad91d814503ad6eefd55ac22ae8/media/}{./screenshots/}{./docs/screenshots/}}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric}
+
+\lstset{
+    basicstyle=\small\ttfamily,
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny,
+    tabsize=2,
+    backgroundcolor=\color{gray!5}
+}
+
+\setlist[enumerate,1]{label=\alph*)}
+\newcounter{subsubsubsection}[subsubsection]
+\renewcommand{\thesubsubsubsection}{\thesubsubsection.\arabic{subsubsubsection}}
+\newcommand{\subsubsubsection}[1]{%
+  \refstepcounter{subsubsubsection}%
+  \vspace{0.3cm}\noindent\textbf{\thesubsubsubsection\quad #1}\par
+}
+\makeatletter
+\def\@makechapterhead#1{%
+  \vspace*{40\p@}%
+  {\parindent \z@ \raggedright \normalfont
+    \interlinepenalty\@M
+    \Huge \bfseries #1\par\nobreak
+    \vskip 30\p@
+  }}
+\def\@makeschapterhead#1{%
+  \vspace*{40\p@}%
+  {\parindent \z@ \raggedright \normalfont
+    \interlinepenalty\@M
+    \Huge \bfseries #1\par\nobreak
+    \vskip 30\p@
+  }}
+\makeatother
+
+\renewcommand{\thesection}{\Roman{section}}
+\setcounter{secnumdepth}{3}
+
+\definecolor{diagblue}{RGB}{230,240,252}
+\definecolor{diaggreen}{RGB}{230,244,234}
+\definecolor{diagorange}{RGB}{252,239,223}
+\definecolor{diaggray}{RGB}{245,245,245}
+\definecolor{apiFirstCol}{RGB}{232,241,250}
+
+\tikzset{
+  umlclass/.style={
+    draw,
+    rounded corners=3pt,
+    fill=diagblue,
+    align=left,
+    inner sep=6pt,
+    minimum width=3.4cm
+  },
+  compbox/.style={
+    draw,
+    rounded corners=3pt,
+    fill=diaggreen,
+    align=center,
+    inner sep=6pt,
+    minimum width=3cm,
+    minimum height=1cm
+  },
+  deploybox/.style={
+    draw,
+    rounded corners=3pt,
+    fill=diagorange,
+    align=center,
+    inner sep=6pt,
+    minimum width=3.1cm,
+    minimum height=1cm
+  },
+  packagebox/.style={
+    draw,
+    rounded corners=4pt,
+    fill=diaggray,
+    inner sep=10pt
+  },
+  diagramarrow/.style={-Latex, thick}
+}
+
+\newcommand{\reportplaceholder}[2]{%
+  \fbox{%
+    \parbox[c][5.2cm][c]{0.88\textwidth}{\centering
+      \textbf{Image to add}\\[0.25cm]
+      \texttt{#1}\\[0.2cm]
+      #2
+    }%
+  }%
+}
+
+\newcommand{\reportfigure}[5]{%
+\begin{figure}[H]
+    \centering
+    \IfFileExists{#2}{
+        \includegraphics[width=#1]{#2}
+    }{
+        \reportplaceholder{#2}{#5}
+    }
+    \caption{#3}
+    \label{#4}
+\end{figure}
+}
+
+\newcommand{\reporturlfigure}[6]{%
+\begin{figure}[H]
+    \centering
+    \IfFileExists{#2}{
+        \includegraphics[width=#1]{#2}
+    }{
+        \reportplaceholder{#2}{#5}
+    }
+    \caption{#3}
+    \label{#4}
+\end{figure}
+}
+
+% Export the Sprint 2 layered class diagrams from chapter2-3-4-sprint-layered-class-diagrams.md using:
+% s2-controllers-layer.png
+% s2-services-layer.png
+% s2-repositories-layer.png
+
+
+\begin{document}
+\fi
+
+\ifdefined\FULLREPORT\else
+\setcounter{chapter}{3}
+\setcounter{page}{40}
+
+\clearpage
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{center}
+  {\Huge\bfseries Chapter 3\par}
+  \vspace{0.8cm}
+  {\LARGE\bfseries Sprint 2: Cart, Checkout, Payment, and Administration\par}
+\end{center}
+\vspace*{\fill}
+\clearpage
+\fi
+
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+This chapter covers the work carried out during the second sprint of the project. Following the same activity-based structure adopted in Sprint~1, it is organized into five main sections: analysis, design, coding, realization, and retrospective. Sprint~2 focuses on the transactional core of the platform, including shopping cart management, order processing with two payment methods, COD (Cash on Delivery) and Stripe, coupon-based promotions, and the full administrative back-office for catalog, order, and customer management.
+
+\section{Sprint Backlog}
+
+Table~\ref{tab:sprint2-backlog} lists the user stories selected for Sprint~2 with their detailed tasks, assigned team member, and estimated period for each task.
+
+\begin{longtable}{|p{4.3cm}|p{6.2cm}|p{2cm}|p{1.4cm}|}
+\caption{Sprint~2 backlog}\label{tab:sprint2-backlog}\\
+\hline
+\rowcolor{apiFirstCol}
+\textbf{User Story} & \textbf{Task} & \textbf{Team Member} & \textbf{Period (days)} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor{apiFirstCol}
+\textbf{User Story} & \textbf{Task} & \textbf{Team Member} & \textbf{Period (days)} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\multirow{2}{4.3cm}{As a user, I can add products to my shopping cart} & Backend: create the Cart and CartItem models, define the repository, and implement the add-item endpoint with stock rules. & Mokhtar & 1 \\
+\cline{2-4}
+ & Frontend and integration: build the cart sidebar, connect add-to-cart actions, and update subtotal and item state. & Bessem & 1 \\
+\hline
+\multirow{2}{4.3cm}{As a user, I can update quantities and remove items from my cart} & Backend: implement update-quantity and remove-item endpoints with stock and ownership rules. & Bessem & 1 \\
+\cline{2-4}
+ & Frontend and integration: add quantity controls, delete actions, empty cart state, and refreshed sidebar totals. & Mokhtar & 1 \\
+\hline
+\multirow{2}{4.3cm}{As a user, I can place an order with shipping information} & Frontend: design the checkout page with shipping fields, delivery mode selector, order summary, and submission feedback. & Mokhtar & 1 \\
+\cline{2-4}
+ & Backend and integration: create Order and OrderItem models, implement cart-to-order conversion, stock decrement, and COD (Cash on Delivery) checkout connection. & Bessem & 2 \\
+\hline
+\multirow{2}{4.3cm}{As a user, I can pay online via Stripe Checkout} & Backend: integrate the Stripe SDK, create checkout sessions, and configure webhook handling for payment confirmation and stock update. & Mokhtar & 2 \\
+\cline{2-4}
+ & Frontend and integration: add the Stripe payment option, hosted checkout redirection, success page, and cancel return path. & Bessem & 1 \\
+\hline
+\multirow{2}{4.3cm}{As a user, I can apply a coupon code} & Backend: create the Coupon model and implement expiry, usage limit, and discount calculation rules. & Bessem & 1 \\
+\cline{2-4}
+ & Frontend and integration: add coupon input, connect it to the checkout page, and display the discount preview. & Mokhtar & 1 \\
+\hline
+\multirow{2}{4.3cm}{As a user, I can view my order history and track its status} & Backend: implement the user orders retrieval endpoint with item, product, payment, and status details. & Mokhtar & 1 \\
+\cline{2-4}
+ & Frontend and integration: build the orders page with cards, status badges, item summaries, and detail display. & Bessem & 1 \\
+\hline
+\multirow{2}{4.3cm}{As a developer, I can automate payment confirmation and stock updates} & Backend: centralize payment confirmation, stock decrement, and order status synchronization for COD (Cash on Delivery) and Stripe orders. & Bessem & 1 \\
+\cline{2-4}
+ & Backend: implement order confirmation and status update email templates with asynchronous dispatch. & Mokhtar & 1 \\
+\hline
+\multirow{2}{4.3cm}{As an administrator, I can manage the product catalog} & Backend: implement product CRUD (Create, Read, Update, Delete) endpoints with Zod validation, image upload support, and admin access control. & Mokhtar & 1 \\
+\cline{2-4}
+ & Frontend and integration: build the admin product table, create/edit modal, upload field, and delete confirmation. & Bessem & 1 \\
+\hline
+\multirow{1}{4.3cm}{As an administrator, I can manage categories} & Full-stack: implement category CRUD (Create, Read, Update, Delete), parent-child hierarchy support, tree view, and create/edit forms. & Bessem & 1 \\
+\hline
+\multirow{1}{4.3cm}{As an administrator, I can manage brands} & Full-stack: implement brand CRUD (Create, Read, Update, Delete), logo URL (Uniform Resource Locator) support, admin table, create/edit modal, and catalog filter connection. & Mokhtar & 1 \\
+\hline
+\multirow{2}{4.3cm}{As an administrator, I can manage promotions and coupons} & Backend: create discount, flash sale, and coupon models with promotion CRUD (Create, Read, Update, Delete) endpoints and pricing resolution. & Bessem & 1 \\
+\cline{2-4}
+ & Frontend and integration: build the promotions page with tabs for discounts, flash sales, coupons, and storefront pricing connection. & Mokhtar & 1 \\
+\hline
+\multirow{2}{4.3cm}{As an administrator, I can update order status} & Backend: implement the order status update endpoint with role-based access control and notification trigger. & Mokhtar & 1 \\
+\cline{2-4}
+ & Frontend and integration: add the status dropdown, update action, and refreshed admin order state. & Bessem & 1 \\
+\hline
+\multirow{1}{4.3cm}{As an administrator, I can manage customer accounts} & Full-stack: implement admin user listing, role filtering, customer search, detail view, and order history display. & Bessem & 1 \\
+\hline
+\end{longtable}
+
+% ----------------------------------------------------------------------------
+% ANALYSIS ACTIVITY
+% ----------------------------------------------------------------------------
+
+\section{Analysis Activity}
+
+\subsection{Use Case Diagram}
+
+Figure~\ref{fig:sprint2-usecase} presents the Sprint~2 use case diagram, showing the interactions between the customer, the administrator, and the external systems involved in cart management, order processing, and payment.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.05\textwidth]{sprint2-usecase.png}
+    \caption{Sprint~2 use cases}
+    \label{fig:sprint2-usecase}
+\end{figure}
+
+\subsubsection{Add Product to Cart}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{Actor:} Customer
+    \item \textbf{Description:} The authenticated customer can add a product to the shopping cart. The system validates stock availability before accepting the item.
+    \item \textbf{Scenario steps:}
+\end{itemize}
+\begin{enumerate}[leftmargin=1.5cm]
+    \item The customer opens a product detail page and clicks "Add to Cart."
+    \item The frontend sends a POST request to the cart items endpoint.
+    \item The backend verifies the product exists and checks available stock.
+    \item If the product is already in the cart, the quantity is incremented.
+    \item If the product is new to the cart, a new cart item is created.
+    \item The updated cart is returned and the sidebar is refreshed.
+\end{enumerate}
+
+\subsubsection{Update Cart Quantities}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{Actor:} Customer
+    \item \textbf{Description:} The customer can modify the quantity of any item in the cart or remove items entirely.
+    \item \textbf{Scenario steps:}
+\end{itemize}
+\begin{enumerate}[leftmargin=1.5cm]
+    \item The customer opens the cart sidebar.
+    \item The customer adjusts the quantity using increment/decrement controls.
+    \item The frontend sends a PATCH request with the new quantity.
+    \item The backend validates the new quantity against available stock.
+    \item If the quantity is set to zero, the item is removed from the cart.
+    \item The updated cart total is recalculated and displayed.
+\end{enumerate}
+
+\subsubsection{Remove Item from Cart}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{Actor:} Customer
+    \item \textbf{Description:} The customer can remove a specific item from the shopping cart.
+    \item \textbf{Scenario steps:}
+\end{itemize}
+\begin{enumerate}[leftmargin=1.5cm]
+    \item The customer clicks the remove button on a cart item.
+    \item The frontend sends a DELETE request for the specific item.
+    \item The backend removes the item from the cart.
+    \item The updated cart is returned and displayed.
+\end{enumerate}
+
+\subsubsection{Apply Coupon Code}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{Actor:} Customer
+    \item \textbf{Description:} The customer can enter a coupon code during checkout to receive a discount on the order total.
+    \item \textbf{Scenario steps:}
+\end{itemize}
+\begin{enumerate}[leftmargin=1.5cm]
+    \item The customer enters a coupon code in the checkout form.
+    \item The frontend sends a validation request with the code and cart items.
+    \item The backend checks that the coupon exists, is active, has not expired, and has not exceeded its usage limit.
+    \item If valid, the discount amount is calculated and returned.
+    \item The checkout page displays the updated total with the discount applied.
+\end{enumerate}
+
+\subsubsection{Checkout with Cash on Delivery}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{Actor:} Customer
+    \item \textbf{Description:} The customer can place an order by selecting Cash on Delivery as the payment method. The order is created in a single transaction that validates stock, decrements quantities, and clears the cart.
+    \item \textbf{Scenario steps:}
+\end{itemize}
+\begin{enumerate}[leftmargin=1.5cm]
+    \item The customer fills in the shipping information and selects COD (Cash on Delivery).
+    \item The frontend sends a POST request to the checkout endpoint.
+    \item The backend starts a database transaction.
+    \item The system retrieves the cart and validates stock for each item.
+    \item Active promotions and coupons are applied to calculate the final total.
+    \item Product stock is decremented and the order is created with its items.
+    \item The cart is cleared and the transaction is committed.
+    \item An order confirmation email is sent asynchronously.
+    \item The customer is redirected to the order confirmation page.
+\end{enumerate}
+
+\subsubsection{Checkout with Stripe}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{Actor:} Customer, Stripe Gateway
+    \item \textbf{Description:} The customer can pay online through Stripe Checkout. The system creates a pending order and a Stripe session, then finalizes the order upon receiving the payment confirmation webhook.
+    \item \textbf{Scenario steps:}
+\end{itemize}
+\begin{enumerate}[leftmargin=1.5cm]
+    \item The customer fills in the shipping information and selects Stripe.
+    \item The backend creates a pending order without decrementing stock.
+    \item A Stripe Checkout session is created with line items and metadata.
+    \item The customer is redirected to the Stripe hosted checkout page.
+    \item After successful payment, Stripe sends a webhook event.
+    \item The backend verifies the webhook signature and processes the event.
+    \item Inside a transaction, stock is decremented, the order status is set to PAID, and the cart is cleared.
+    \item An order confirmation email is sent to the customer.
+\end{enumerate}
+
+\subsubsection{View Order History}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{Actor:} Customer
+    \item \textbf{Description:} The customer can view the list of all previously placed orders with their status, items, and totals.
+    \item \textbf{Scenario steps:}
+\end{itemize}
+\begin{enumerate}[leftmargin=1.5cm]
+    \item The customer opens the orders page.
+    \item The system retrieves all orders for the authenticated user.
+    \item Each order is displayed with its status badge, item list, and total.
+\end{enumerate}
+
+\subsubsection{Manage Catalog}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{Actor:} Administrator
+    \item \textbf{Description:} The administrator can manage the product catalog by creating, updating, and deleting products. Image upload is supported through base64 encoding.
+    \item \textbf{Scenario steps:}
+\end{itemize}
+\begin{enumerate}[leftmargin=1.5cm]
+    \item The administrator opens the admin products page.
+    \item To create a product, the administrator fills in the product form and optionally uploads an image.
+    \item The backend validates the payload and creates the product record.
+    \item To update a product, the administrator modifies the fields and saves.
+    \item To delete a product, the administrator confirms the deletion action.
+\end{enumerate}
+
+\subsubsection{Manage Categories and Brands}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{Actor:} Administrator
+    \item \textbf{Description:} The administrator can manage categories with parent-child hierarchy support and brands with logo URLs.
+    \item \textbf{Scenario steps:}
+\end{itemize}
+\begin{enumerate}[leftmargin=1.5cm]
+    \item The administrator opens the categories or brands admin page.
+    \item The system displays the existing entries in a structured view.
+    \item The administrator creates, edits, or deletes entries as needed.
+    \item Changes are reflected immediately in the storefront navigation.
+\end{enumerate}
+
+\subsubsection{Manage Promotions and Coupons}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{Actor:} Administrator
+    \item \textbf{Description:} The administrator can manage four types of promotions: product discounts, category discounts, flash sales, and coupon codes. Each type supports percentage or fixed discount values with optional date ranges.
+    \item \textbf{Scenario steps:}
+\end{itemize}
+\begin{enumerate}[leftmargin=1.5cm]
+    \item The administrator opens the promotions admin page.
+    \item The page displays tabs for each promotion type.
+    \item The administrator creates a new promotion by selecting the type, target, discount value, and date range.
+    \item The system validates and stores the promotion.
+    \item Active promotions are automatically applied during pricing resolution on the storefront.
+\end{enumerate}
+
+\subsubsection{Update Order Status}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{Actor:} Administrator
+    \item \textbf{Description:} The administrator can update the status of any order through the admin panel. A status change triggers an email notification to the customer.
+    \item \textbf{Scenario steps:}
+\end{itemize}
+\begin{enumerate}[leftmargin=1.5cm]
+    \item The administrator opens the admin orders page.
+    \item The administrator selects a new status from the available options (Processing, Shipped, Delivered, Cancelled).
+    \item The backend updates the order status and triggers an email notification.
+    \item The customer receives an email with the updated order status.
+\end{enumerate}
+
+\subsubsection{Manage Customer Accounts}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{Actor:} Administrator
+    \item \textbf{Description:} The administrator can view and manage customer accounts, including listing all users, viewing individual profiles, and consulting order history per customer.
+    \item \textbf{Scenario steps:}
+\end{itemize}
+\begin{enumerate}[leftmargin=1.5cm]
+    \item The administrator opens the admin customers page.
+    \item The system displays a list of all registered customers.
+    \item The administrator can view detailed information for a specific customer.
+    \item The administrator can review the order history of a selected customer.
+\end{enumerate}
+
+\subsection{API (Application Programming Interface) Specification}
+
+\begin{longtable}{|p{5.1cm}|p{1.7cm}|p{4.7cm}|p{4.2cm}|}
+\caption{Cart endpoints}\label{tab:s2-api-cart}\\
+\hline
+\rowcolor{apiFirstCol}
+\textbf{Endpoint} & \textbf{Method} & \textbf{Parameters} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor{apiFirstCol}
+\textbf{Endpoint} & \textbf{Method} & \textbf{Parameters} & \textbf{Description} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\texttt{/api/cart} & GET & \texttt{--} & Return the authenticated user's cart \\
+\hline
+\texttt{/api/cart/items} & POST & Body: \texttt{productId}, \texttt{quantity} & Add a product to the cart \\
+\hline
+\texttt{/api/cart/items/:itemId} & PATCH & Path: \texttt{itemId}; Body: \texttt{quantity} & Update the quantity of a cart item \\
+\hline
+\texttt{/api/cart/items/:itemId} & DELETE & Path: \texttt{itemId} & Remove a specific item from the cart \\
+\hline
+\texttt{/api/cart} & DELETE & \texttt{--} & Clear all items from the cart \\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{5.1cm}|p{1.7cm}|p{4.7cm}|p{4.2cm}|}
+\caption{Order endpoints}\label{tab:s2-api-order}\\
+\hline
+\rowcolor{apiFirstCol}
+\textbf{Endpoint} & \textbf{Method} & \textbf{Parameters} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor{apiFirstCol}
+\textbf{Endpoint} & \textbf{Method} & \textbf{Parameters} & \textbf{Description} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\texttt{/api/orders/checkout} & POST & Body: shipping fields, \texttt{paymentMethod}, optional \texttt{discountCode} & Create a COD (Cash on Delivery) order from the cart \\
+\hline
+\texttt{/api/orders/me} & GET & \texttt{--} & Return orders for the authenticated user \\
+\hline
+\texttt{/api/orders} & GET & \texttt{--} & Return all orders (\texttt{ADMIN}, administrator role) \\
+\hline
+\texttt{/api/orders/user/:userId} & GET & Path: \texttt{userId} & Return orders for a specific customer (\texttt{ADMIN}, administrator role) \\
+\hline
+\texttt{/api/orders/:id/status} & PATCH & Path: \texttt{id}; Body: \texttt{status} & Update the status of an order (\texttt{ADMIN}, administrator role) \\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{5.1cm}|p{1.7cm}|p{4.7cm}|p{4.2cm}|}
+\caption{Payment endpoints}\label{tab:s2-api-payment}\\
+\hline
+\rowcolor{apiFirstCol}
+\textbf{Endpoint} & \textbf{Method} & \textbf{Parameters} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor{apiFirstCol}
+\textbf{Endpoint} & \textbf{Method} & \textbf{Parameters} & \textbf{Description} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\texttt{/api/payments/checkout
+-session} & POST & Body: shipping fields, \texttt{paymentMethod: STRIPE} & Create a Stripe Checkout session \\
+\hline
+\texttt{/api/payments/webhook} & POST & Header: Stripe signature; Body: raw payload & Handle Stripe webhook events \\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{5.1cm}|p{1.7cm}|p{4.7cm}|p{4.2cm}|}
+\caption{Promotion and coupon endpoints}\label{tab:s2-api-promo}\\
+\hline
+\rowcolor{apiFirstCol}
+\textbf{Endpoint} & \textbf{Method} & \textbf{Parameters} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor{apiFirstCol}
+\textbf{Endpoint} & \textbf{Method} & \textbf{Parameters} & \textbf{Description} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\texttt{/api/promotions/coupons/
+validate} & POST & Body: \texttt{code}, \texttt{cartItems} & Validate a coupon code and return the discount amount \\
+\hline
+\texttt{/api/promotions/product
+-discounts} & GET / POST / PUT / DELETE & Path: optional \texttt{id}; Body: discount fields & Manage product-level discounts (\texttt{ADMIN}, administrator role) \\
+\hline
+\texttt{/api/promotions/category
+-discounts} & GET / POST / PUT / DELETE & Path: optional \texttt{id}; Body: discount fields & Manage category-level discounts (\texttt{ADMIN}, administrator role) \\
+\hline
+\texttt{/api/promotions/flash
+-sales} & GET / POST / PUT / DELETE & Path: optional \texttt{id}; Body: flash sale fields & Manage flash sale campaigns (\texttt{ADMIN}, administrator role) \\
+\hline
+\texttt{/api/promotions/coupons} & GET / POST / PUT / DELETE & Path: optional \texttt{id}; Body: coupon fields & Manage coupon codes (\texttt{ADMIN}, administrator role) \\
+\hline
+\end{longtable}
+
+\begin{longtable}{|p{5.1cm}|p{1.7cm}|p{4.7cm}|p{4.2cm}|}
+\caption{Admin catalog endpoints}\label{tab:s2-api-admin-catalog}\\
+\hline
+\rowcolor{apiFirstCol}
+\textbf{Endpoint} & \textbf{Method} & \textbf{Parameters} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor{apiFirstCol}
+\textbf{Endpoint} & \textbf{Method} & \textbf{Parameters} & \textbf{Description} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\texttt{/api/products} & POST & Body: product fields & Create a new product (\texttt{ADMIN}, administrator role) \\
+\hline
+\texttt{/api/products/:id} & PUT & Path: \texttt{id}; Body: updatable fields & Update an existing product (\texttt{ADMIN}, administrator role) \\
+\hline
+\texttt{/api/products/:id} & DELETE & Path: \texttt{id} & Delete a product (\texttt{ADMIN}, administrator role) \\
+\hline
+\texttt{/api/products/upload
+-image} & POST & Body: \texttt{fileName}, \texttt{fileData} & Upload a product image (\texttt{ADMIN}, administrator role) \\
+\hline
+\texttt{/api/users} & GET & \texttt{--} & List all customer accounts (\texttt{ADMIN}, administrator role) \\
+\hline
+\texttt{/api/users/:id} & GET & Path: \texttt{id} & View a specific customer profile (\texttt{ADMIN}, administrator role) \\
+\hline
+\end{longtable}
+
+% ----------------------------------------------------------------------------
+% DESIGN ACTIVITY
+% ----------------------------------------------------------------------------
+
+\section{Design Activity}
+\label{sec:design-activity-s2}
+
+\subsection{Sequence Diagrams}
+
+\noindent The following figures present only the most important sequence diagrams for Sprint~2. They focus on cart interaction, checkout, payment confirmation, and order creation.
+
+\subsubsection{Backend}
+
+Figure~\ref{fig:s2-backend-stripe-webhook} shows the Stripe webhook flow used to confirm payment and finalize the order.
+
+\begin{figure}[H]
+    \centering
+    \hspace*{-0.09\linewidth}
+    \includegraphics[width=1.18\linewidth]{s2-backend-stripe-webhook.png}
+    \caption{Stripe payment flow}
+    \label{fig:s2-backend-stripe-webhook}
+\end{figure}
+
+Figure~\ref{fig:s2-backend-cod-checkout} shows the COD (Cash on Delivery) checkout flow, including cart conversion, stock decrement, and confirmation email.
+
+\begin{figure}[H]
+    \centering
+    \hspace*{-0.09\linewidth}
+    \includegraphics[width=1.18\linewidth]{s2-backend-cod-checkout.png}
+    \caption{COD (Cash on Delivery) checkout flow}
+    \label{fig:s2-backend-cod-checkout}
+\end{figure}
+
+
+
+\subsubsection{Frontend}
+Figure~\ref{fig:s2-frontend-add-to-cart} shows the frontend add-to-cart interaction from the product page to the cart drawer.
+
+\begin{figure}[H]
+    \centering
+    \hspace*{-0.09\linewidth}
+    \includegraphics[width=1.18\linewidth]{s2-frontend-add-to-cart.png}
+    \caption{Add-to-cart flow}
+    \label{fig:s2-frontend-add-to-cart}
+\end{figure}
+
+Figure~\ref{fig:s2-frontend-stripe-checkout} shows how the checkout page creates a Stripe session and redirects the customer to hosted payment.
+
+\begin{figure}[H]
+    \centering
+    \hspace*{-0.09\linewidth}
+    \includegraphics[width=1.18\linewidth]{s2-frontend-stripe-checkout.png}
+    \caption{Stripe checkout flow}
+    \label{fig:s2-frontend-stripe-checkout}
+\end{figure}
+
+\subsection{Class Diagrams}
+
+
+
+Figure~\ref{fig:s2-controllers-layer} presents the Sprint~2 controller classes and the HTTP (Hypertext Transfer Protocol) handlers used by the transactional and administration features.
+
+\reportfigure{1.05\textwidth}{s2-controllers-layer.png}{Sprint~2 controller class diagram}{fig:s2-controllers-layer}{Export this image from \texttt{rapport/chapter2-3-4-sprint-layered-class-diagrams.md}.}
+
+Figure~\ref{fig:s2-services-layer} presents the Sprint~2 service classes and the business methods used for cart operations, order creation, Stripe payment confirmation, coupon validation, product administration, taxonomy administration, and user administration.
+
+\reportfigure{1.05\textwidth}{s2-services-layer.png}{Sprint~2 service class diagram}{fig:s2-services-layer}{Export this image from \texttt{rapport/chapter2-3-4-sprint-layered-class-diagrams.md}.}
+
+Figure~\ref{fig:s2-repositories-layer} presents the Sprint~2 repository classes and entities used by carts, orders, products, categories, brands, users, and coupons.
+
+\reportfigure{0.98\textwidth}{s2-repositories-layer.png}{Sprint~2 repository class diagram}{fig:s2-repositories-layer}{Export this image from \texttt{rapport/chapter2-3-4-sprint-layered-class-diagrams.md}.}
+
+% ----------------------------------------------------------------------------
+% CODING ACTIVITY
+% ----------------------------------------------------------------------------
+
+\section{Coding Activity}
+
+
+Figure~\ref{fig:s2-code-stripe-checkout} presents the Stripe checkout code used to create the payment session and prepare the redirect to Stripe.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{code-stripe-checkout.png}
+    \caption{Stripe checkout code}
+    \label{fig:s2-code-stripe-checkout}
+\end{figure}
+
+
+
+
+% ----------------------------------------------------------------------------
+% REALIZATION ACTIVITY
+% ----------------------------------------------------------------------------
+
+\section{Realization Activity}
+
+\subsection{Website Screens}
+
+Figure~\ref{fig:screen-cart-sidebar} presents the cart sidebar with selected items, quantities, prices, and subtotal, accessible at \url{http://localhost:3000/product-page}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{screen-cart-sidebar.png}
+    \caption{Cart sidebar page}
+    \label{fig:screen-cart-sidebar}
+\end{figure}
+
+Figure~\ref{fig:screen-checkout-page} presents the checkout page for shipping data, delivery mode, payment method, and coupon code, accessible at \url{http://localhost:3000/checkout}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{screen-checkout.png}
+    \caption{Checkout page}
+    \label{fig:screen-checkout-page}
+\end{figure}
+
+Figure~\ref{fig:screen-checkout-success-page} presents the order confirmation page, accessible at \url{http://localhost:3000/checkout/success}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{creen-checkout-success.png}
+    \caption{Confirmation page}
+    \label{fig:screen-checkout-success-page}
+\end{figure}
+
+Figure~\ref{fig:screen-orders} presents the order history page with status badges, item lists, and totals, accessible at \url{http://localhost:3000/orders}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{screen-orders.png}
+    \caption{Orders page}
+    \label{fig:screen-orders}
+\end{figure}
+
+Figure~\ref{fig:screen-admin-products-page} presents the product management page, accessible at \url{http://localhost:3000/admin/products}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{screen-admin-products.png}
+    \caption{Admin products}
+    \label{fig:screen-admin-products-page}
+\end{figure}
+
+Figure~\ref{fig:screen-admin-orders-page} presents the order management page, accessible at \url{http://localhost:3000/admin/orders}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{screen-admin-orders.png}
+    \caption{Admin orders}
+    \label{fig:screen-admin-orders-page}
+\end{figure}
+
+Figure~\ref{fig:screen-admin-customers-page} presents the customer management page, accessible at \url{http://localhost:3000/admin/customers}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{screen-admin-customers.png}
+    \caption{Admin customers}
+    \label{fig:screen-admin-customers-page}
+\end{figure}
+
+Figure~\ref{fig:screen-admin-promotions-page} presents the promotion management page, accessible at \url{http://localhost:3000/admin/promotions}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{screen-admin-promotions.png}
+    \caption{Admin promotions}
+    \label{fig:screen-admin-promotions-page}
+\end{figure}
+
+\subsection{Testing Validation}
+
+Figure~\ref{fig:test-auth-login} presents the login response used to copy the access token.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{postman-login.png}
+    \caption{Postman login test}
+    \label{fig:test-auth-login}
+\end{figure}
+
+Figure~\ref{fig:test-auth-bearer} presents the Bearer Token field used before calling protected routes.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{postman-cart.png}
+    \caption{Bearer token setup}
+    \label{fig:test-auth-bearer}
+\end{figure}
+
+Figure~\ref{fig:test-api-cart} presents the Postman test for the cart endpoint.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{postman-cart.png}
+    \caption{Cart API (Application Programming Interface) test}
+    \label{fig:test-api-cart}
+\end{figure}
+
+Figure~\ref{fig:test-api-checkout} presents the Postman test for the checkout endpoint.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{postman-checkout.png}
+    \caption{Checkout API (Application Programming Interface) test}
+    \label{fig:test-api-checkout}
+\end{figure}
+
+Figure~\ref{fig:test-api-validation-2} presents the Postman test for order retrieval.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{postman-orders.png}
+    \caption{Orders API (Application Programming Interface) test}
+    \label{fig:test-api-validation-2}
+\end{figure}
+
+Together, Figures~\ref{fig:test-api-cart}, \ref{fig:test-api-checkout}, and \ref{fig:test-api-validation-2} confirm that cart retrieval, checkout creation, and order loading work after authentication.
+
+% ----------------------------------------------------------------------------
+% RETROSPECTIVE
+% ----------------------------------------------------------------------------
+
+\section{Sprint Retrospective}
+
+During this sprint, we faced a payment integration problem. Stripe confirmed the payment on its side, but our application did not validate the confirmation correctly, so the order could not move to the paid state automatically. We had planned two days for the payment integration, but resolving this issue required a third day. We used extra time during the weekend to read the documentation, compare examples, and use AI (Artificial Intelligence) support to understand the cause. After that, we corrected the payment confirmation flow and tested it again until the order confirmation worked.
+
+Figure~\ref{fig:s2-retro-stripe-error} presents the Stripe webhook error found during Sprint~2 testing.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{sprint2-retrospective-stripe-error.jpg}
+    \caption{Stripe webhook error}
+    \label{fig:s2-retro-stripe-error}
+\end{figure}
+
+% ----------------------------------------------------------------------------
+% CONCLUSION
+% ----------------------------------------------------------------------------
+
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+
+In Sprint~2, we completed cart management, checkout with Cash on Delivery and Stripe, coupon handling, order tracking, and the main administrator pages. These results gave us the full transaction side of the platform and prepared the work of Sprint~3.
+
+\ifdefined\FULLREPORT\else
+\end{document}
+\fi
+  

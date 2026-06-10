@@ -18,6 +18,7 @@ export class ProductService {
     minPrice?: Array<number | undefined>;
     maxPrice?: Array<number | undefined>;
     search?: string;
+    promoOnly?: boolean;
     sortBy?: ProductSortBy;
   }): Promise<{ data: ProductResponseDto[]; total: number; page: number; limit: number }> {
     const page = params?.page ?? 1;
@@ -32,6 +33,7 @@ export class ProductService {
         minPrice: params?.minPrice,
         maxPrice: params?.maxPrice,
         search: params?.search,
+        promoOnly: params?.promoOnly,
         sortBy: params?.sortBy,
       }),
       this.productRepository.count({
@@ -39,6 +41,7 @@ export class ProductService {
         minPrice: params?.minPrice,
         maxPrice: params?.maxPrice,
         search: params?.search,
+        promoOnly: params?.promoOnly,
         sortBy: params?.sortBy,
       }),
     ]);

@@ -26,6 +26,8 @@ const icons = {
   chevronLeft: "M15 18l-6-6 6-6",
   save: "M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z M17 21v-8H7v8 M7 3v5h8V3",
   upload: "M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12",
+  sparkle:
+    "M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3 M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15",
 };
 
 interface BrandFormProps {
@@ -37,6 +39,7 @@ export default function BrandForm({ initialData, isEdit = false }: BrandFormProp
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [uploadingImage, setUploadingImage] = useState(false);
+  const [generatingContent, setGeneratingContent] = useState(false);
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState(initialData?.logoUrl || "");
   const [formData, setFormData] = useState({
@@ -44,6 +47,29 @@ export default function BrandForm({ initialData, isEdit = false }: BrandFormProp
     description: initialData?.description || "",
     logoUrl: initialData?.logoUrl || "",
   });
+
+  const handleGenerateContent = async () => {
+    if (!formData.name.trim()) {
+      alert("Enter the brand name first.");
+      return;
+    }
+
+    setGeneratingContent(true);
+
+    try {
+      const response = await BrandService.generateContent(formData.name.trim());
+      setFormData((current) => ({
+        ...current,
+        description: response.data.description,
+      }));
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Failed to generate brand description";
+      alert(message);
+      console.error(err);
+    } finally {
+      setGeneratingContent(false);
+    }
+  };
 
   useEffect(() => {
     if (!selectedImage) {
@@ -147,6 +173,15 @@ export default function BrandForm({ initialData, isEdit = false }: BrandFormProp
         .upload-meta { margin-top: 12px; font-size: 12.5px; color: var(--text-muted); text-align: center; }
         .upload-link { margin-top: 12px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--border); background: var(--surface); color: var(--foreground); border-radius: 10px; padding: 10px 14px; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.2s; }
         .upload-link:hover { border-color: var(--brand-red); color: var(--brand-red); }
+        .btn-secondary {
+          display: inline-flex; align-items: center; gap: 7px;
+          padding: 9px 16px; background: var(--surface); color: var(--foreground);
+          border: 1px solid var(--border); border-radius: 10px; font-size: 13.5px; font-weight: 700;
+          font-family: 'Plus Jakarta Sans', sans-serif; cursor: pointer;
+          transition: border-color 0.2s, background 0.2s, transform 0.2s;
+        }
+        .btn-secondary:hover:not(:disabled) { border-color: var(--brand-red); color: var(--brand-red); transform: translateY(-1px); }
+        .btn-secondary:disabled { opacity: 0.6; cursor: not-allowed; }
       `}</style>
 
       <div className="gap-page">
@@ -162,9 +197,19 @@ export default function BrandForm({ initialData, isEdit = false }: BrandFormProp
               <h1 className="page-title">{isEdit ? "Edit Brand" : "Add New Brand"}</h1>
               <p className="page-sub">{isEdit ? `Update details for ${initialData?.name}` : "Create a new product brand"}</p>
             </div>
-            <button className="btn-save" type="submit" disabled={loading || uploadingImage}>
-              <Icon d={icons.save} size={15} /> {loading ? "Saving..." : uploadingImage ? "Uploading logo..." : isEdit ? "Update Brand" : "Save Brand"}
-            </button>
+            <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+              <button
+                className="btn-secondary"
+                type="button"
+                onClick={handleGenerateContent}
+                disabled={generatingContent || loading || uploadingImage}
+              >
+                <Icon d={icons.sparkle} size={15} /> {generatingContent ? "Generating..." : "AI Fill Description"}
+              </button>
+              <button className="btn-save" type="submit" disabled={loading || uploadingImage || generatingContent}>
+                <Icon d={icons.save} size={15} /> {loading ? "Saving..." : uploadingImage ? "Uploading logo..." : isEdit ? "Update Brand" : "Save Brand"}
+              </button>
+            </div>
           </div>
 
           <div className="form-card">

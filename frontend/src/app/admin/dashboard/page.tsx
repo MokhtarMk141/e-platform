@@ -1,5 +1,6 @@
 "use client";
 
+import React from "react";
 import {
   AreaChart,
   Badge,
@@ -550,7 +551,9 @@ function AnalyticsPage() {
                 note={`Peak delivery month: ${formatMonth(peakMonth.month)} at ${money(peakMonth.revenue)}`}
                 badgeLabel={revenueDelta.label}
                 badgeColor={revenueDelta.color}
-                accent="linear-gradient(90deg, var(--brand-red), #ff7a00)"
+                accent="linear-gradient(90deg, #ff2800, #ff6a00)"
+                icon="💰"
+                variant="brand"
               />
 
               <InsightCard
@@ -559,7 +562,9 @@ function AnalyticsPage() {
                 note={`${numberFormatter(analytics.totals.pendingOrders)} pending orders still moving through the pipeline`}
                 badgeLabel="Open pipeline"
                 badgeColor="amber"
-                accent="linear-gradient(90deg, #ff7a00, #f59e0b)"
+                accent="linear-gradient(90deg, #ff6a00, #ffaa00)"
+                icon="🔄"
+                variant="warm"
               />
 
               <InsightCard
@@ -568,7 +573,9 @@ function AnalyticsPage() {
                 note={`${numberFormatter(analytics.totals.orders)} lifetime orders captured so far`}
                 badgeLabel={ordersDelta.label}
                 badgeColor={ordersDelta.color}
-                accent="linear-gradient(90deg, #111111, #3f3f46)"
+                accent="linear-gradient(90deg, #ff2800, #a0001a)"
+                icon="📦"
+                variant="dark"
               />
 
               <InsightCard
@@ -577,7 +584,9 @@ function AnalyticsPage() {
                 note={`${fulfillmentRate}% fulfillment rate based on delivered orders`}
                 badgeLabel={aovDelta.label}
                 badgeColor={aovDelta.color}
-                accent="linear-gradient(90deg, #10b981, #22c55e)"
+                accent="linear-gradient(90deg, #ff2800, #ff6a00)"
+                icon="📈"
+                variant="glow"
               />
             </Grid>
 
@@ -915,6 +924,8 @@ function InsightCard({
   badgeLabel,
   badgeColor,
   accent,
+  icon,
+  variant = "brand",
 }: {
   title: string;
   value: string;
@@ -922,27 +933,140 @@ function InsightCard({
   badgeLabel: string;
   badgeColor: string;
   accent: string;
+  icon?: string;
+  variant?: "brand" | "warm" | "dark" | "glow";
 }) {
+  const variantStyles: Record<string, React.CSSProperties> = {
+    brand: {
+      background: "linear-gradient(160deg, #1a0a08 0%, #110606 60%, var(--surface) 100%)",
+      border: "1px solid rgba(255,40,0,0.22)",
+    },
+    warm: {
+      background: "linear-gradient(160deg, #1a0f06 0%, #110a04 60%, var(--surface) 100%)",
+      border: "1px solid rgba(255,106,0,0.2)",
+    },
+    dark: {
+      background: "linear-gradient(160deg, #141414 0%, #0e0e0e 60%, var(--surface) 100%)",
+      border: "1px solid rgba(255,40,0,0.18)",
+    },
+    glow: {
+      background: "linear-gradient(160deg, #1a0a08 0%, #0f0808 60%, var(--surface) 100%)",
+      border: "1px solid rgba(255,40,0,0.28)",
+      boxShadow: "0 0 0 1px rgba(255,40,0,0.06), inset 0 0 40px rgba(255,40,0,0.04)",
+    },
+  };
+
   return (
-    <Card className="brand-panel" style={surfaceStyle}>
+    <div
+      className="brand-panel"
+      style={{
+        borderRadius: 20,
+        padding: "22px 24px",
+        position: "relative",
+        overflow: "hidden",
+        ...variantStyles[variant],
+      }}
+    >
+      {/* Top accent bar */}
       <div
         style={{
-          width: 62,
-          height: 4,
-          borderRadius: 999,
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: 3,
           background: accent,
+          borderRadius: "20px 20px 0 0",
         }}
       />
 
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12, marginTop: 16 }}>
-        <div style={{ minWidth: 0 }}>
-          <Text>{title}</Text>
-          <Metric style={{ marginTop: 12 }}>{value}</Metric>
-          <Text style={{ marginTop: 10, lineHeight: 1.7 }}>{note}</Text>
+      {/* Subtle radial glow */}
+      <div
+        style={{
+          position: "absolute",
+          top: -20,
+          right: -20,
+          width: 120,
+          height: 120,
+          borderRadius: "50%",
+          background: `radial-gradient(circle, rgba(255,40,0,0.1) 0%, transparent 70%)`,
+          pointerEvents: "none",
+        }}
+      />
+
+      <div style={{ position: "relative", zIndex: 1 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            {icon && (
+              <div
+                style={{
+                  width: 36,
+                  height: 36,
+                  borderRadius: 12,
+                  background: "rgba(255,40,0,0.12)",
+                  border: "1px solid rgba(255,40,0,0.2)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontSize: 16,
+                  flexShrink: 0,
+                }}
+              >
+                {icon}
+              </div>
+            )}
+            <span
+              style={{
+                fontSize: 11,
+                fontWeight: 800,
+                letterSpacing: "0.1em",
+                textTransform: "uppercase",
+                color: "rgba(255,255,255,0.5)",
+              }}
+            >
+              {title}
+            </span>
+          </div>
+          <Badge color={badgeColor}>{badgeLabel}</Badge>
         </div>
-        <Badge color={badgeColor}>{badgeLabel}</Badge>
+
+        <div
+          style={{
+            marginTop: 20,
+            fontSize: 32,
+            fontWeight: 900,
+            letterSpacing: "-0.05em",
+            color: "#ffffff",
+            lineHeight: 1,
+          }}
+        >
+          {value}
+        </div>
+
+        <div
+          style={{
+            marginTop: 4,
+            width: 40,
+            height: 2,
+            borderRadius: 999,
+            background: accent,
+            opacity: 0.8,
+          }}
+        />
+
+        <div
+          style={{
+            marginTop: 14,
+            fontSize: 12,
+            color: "rgba(255,255,255,0.45)",
+            fontWeight: 600,
+            lineHeight: 1.6,
+          }}
+        >
+          {note}
+        </div>
       </div>
-    </Card>
+    </div>
   );
 }
 

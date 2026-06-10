@@ -54,8 +54,6 @@ services:
     ports:
       - "5000:5000"
     environment:
-      OLLAMA_URL: https://ai.dev2.sofflex.com
-      SOFFLEX_API_KEY: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
       NODE_ENV: development
       NODE_OPTIONS: --max-old-space-size=2048
       PORT: 5000

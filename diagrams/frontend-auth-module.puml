@@ -1,0 +1,99 @@
+@startuml
+top to bottom direction
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+package "Pages" as PagesPkg {
+  class LoginPage <<Page>> {
+    +handleSubmit()
+    +handleForgotSubmit()
+    +handleResetSubmit()
+  }
+
+  class RegisterPage <<Page>> {
+    +handleSubmit()
+    +handleForgotSubmit()
+  }
+}
+
+package "Store" as StorePkg {
+  class useAuthStore <<Hook>> {
+    +login(credentials)
+    +register(credentials)
+    +logout()
+    +syncAuth()
+  }
+}
+
+package "Service" as ServicePkg {
+  class AuthService <<Service>> {
+    +login() : POST /auth/login
+    +register() : POST /auth/register
+    +refreshToken() : POST /auth/refresh
+    +forgotPassword() : POST /auth/forgot-password
+    +resetPassword() : POST /auth/reset-password
+    +getToken()
+    +getUser()
+  }
+}
+
+package "Types" as TypesPkg {
+  class User <<Type>> {
+    +id
+    +name
+    +email
+    +phone
+    +role
+  }
+
+  class LoginCredentials <<Type>> {
+    +email
+    +password
+  }
+
+  class RegisterCredentials <<Type>> {
+    +name
+    +email
+    +password
+  }
+
+  class ForgotPasswordCredentials <<Type>> {
+    +email
+  }
+
+  class ResetPasswordCredentials <<Type>> {
+    +token
+    +password
+  }
+
+  class AuthResponse <<Type>> {
+    +user
+    +accessToken
+  }
+}
+
+LoginPage --> useAuthStore
+RegisterPage --> useAuthStore
+RegisterPage --> AuthService
+useAuthStore --> AuthService
+AuthService --> LoginCredentials
+AuthService --> RegisterCredentials
+AuthService --> ForgotPasswordCredentials
+AuthService --> ResetPasswordCredentials
+AuthService --> AuthResponse
+AuthResponse --> User
+
+LoginPage -[hidden]right-> RegisterPage
+LoginCredentials -[hidden]right-> RegisterCredentials
+RegisterCredentials -[hidden]right-> ForgotPasswordCredentials
+ResetPasswordCredentials -[hidden]right-> AuthResponse
+AuthResponse -[hidden]right-> User
+LoginCredentials -[hidden]down-> ResetPasswordCredentials
+RegisterCredentials -[hidden]down-> AuthResponse
+ForgotPasswordCredentials -[hidden]down-> User
+
+PagesPkg -[hidden]down-> StorePkg
+StorePkg -[hidden]down-> ServicePkg
+ServicePkg -[hidden]down-> TypesPkg
+@enduml

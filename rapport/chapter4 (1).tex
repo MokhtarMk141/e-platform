@@ -1,0 +1,720 @@
+\ifdefined\FULLREPORT\else
+    \documentclass[12pt,a4paper]{report}
+    \usepackage[utf8]{inputenc}
+    \usepackage[french,english]{babel}
+    \usepackage{amsmath}
+    \usepackage{amsfonts}
+    \usepackage{amssymb}
+    \usepackage{graphicx}
+    \usepackage{array}
+    \usepackage{longtable}
+    \usepackage{booktabs}
+    \usepackage{caption}
+    \usepackage{hyperref}
+    \usepackage{geometry}
+    \usepackage{float}
+    \usepackage{pdflscape}
+    \usepackage{enumitem}
+    \usepackage{xcolor}
+    \usepackage{colortbl}
+    \usepackage{multirow}
+    \usepackage{listings}
+    \usepackage{tikz}
+    \geometry{margin=1in}
+
+    \setlength{\parindent}{1.5em}
+    \usepackage{indentfirst}
+    \raggedbottom
+    \setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+    \setlength{\floatsep}{8pt plus 2pt minus 2pt}
+    \setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+    \graphicspath{{./}{./vertopal_c2a19ad91d814503ad6eefd55ac22ae8/media/}{./git-export/docs/screenshots/}}
+    \usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric}
+
+    \lstset{
+        basicstyle=\small\ttfamily,
+        breaklines=true,
+        frame=single,
+        numbers=left,
+        numberstyle=\tiny,
+        tabsize=2,
+        backgroundcolor=\color{gray!5}
+    }
+
+    \setlist[enumerate,1]{label=\alph*)}
+    \newcounter{subsubsubsection}[subsubsection]
+    \renewcommand{\thesubsubsubsection}{\thesubsubsection.\arabic{subsubsubsection}}
+    \newcommand{\subsubsubsection}[1]{\refstepcounter{subsubsubsection}\vspace{0.3cm}\noindent\textbf{\thesubsubsubsection\quad #1}\par}
+    \newcommand{\reportplaceholder}[2]{%
+      \fbox{%
+        \parbox[c][5.2cm][c]{0.95\linewidth}{\centering
+          \textbf{Image to add}\\[0.25cm]
+          \texttt{#1}\\[0.2cm]
+          #2
+        }%
+      }%
+    }
+
+    \newcommand{\reportfigure}[5]{%
+    \begin{figure}[H]
+        \centering
+        \IfFileExists{#2}{
+            \includegraphics[width=#1]{#2}
+        }{
+            \reportplaceholder{#2}{#5}
+        }
+        \caption{#3}
+        \label{#4}
+    \end{figure}
+    }
+
+    \newcommand{\reporturlfigure}[6]{%
+    \begin{figure}[H]
+        \centering
+        \IfFileExists{#2}{
+            \includegraphics[width=#1]{#2}
+        }{
+            \reportplaceholder{#2}{#5}
+        }
+        \caption{#3}
+        \label{#4}
+    \end{figure}
+    }
+    \makeatletter
+    \def\@makechapterhead#1{%
+      \vspace*{20\p@}%
+      {\parindent \z@ \raggedright \normalfont
+        \interlinepenalty\@M
+        \Huge \bfseries #1\par\nobreak
+        \vskip 16\p@
+      }}
+    \def\@makeschapterhead#1{%
+      \vspace*{20\p@}%
+      {\parindent \z@ \raggedright \normalfont
+        \interlinepenalty\@M
+        \Huge \bfseries #1\par\nobreak
+        \vskip 16\p@
+      }}
+    \makeatother
+
+    \renewcommand{\thesection}{\Roman{section}}
+    \setcounter{secnumdepth}{3}
+
+    \definecolor{diagblue}{RGB}{230,240,252}
+    \definecolor{diaggreen}{RGB}{230,244,234}
+    \definecolor{diagorange}{RGB}{252,239,223}
+    \definecolor{diaggray}{RGB}{245,245,245}
+    \definecolor{apiFirstCol}{RGB}{221,235,247}
+
+    \tikzset{
+      umlclass/.style={
+        draw,
+        rounded corners=3pt,
+        fill=diagblue,
+        align=left,
+        inner sep=6pt,
+        minimum width=3.4cm
+      },
+      compbox/.style={
+        draw,
+        rounded corners=3pt,
+        fill=diaggreen,
+        align=center,
+        inner sep=6pt,
+        minimum width=3cm,
+        minimum height=1cm
+      },
+      deploybox/.style={
+        draw,
+        rounded corners=3pt,
+        fill=diagorange,
+        align=center,
+        inner sep=6pt,
+        minimum width=3.1cm,
+        minimum height=1cm
+      },
+      packagebox/.style={
+        draw,
+        rounded corners=4pt,
+        fill=diaggray,
+        inner sep=10pt
+      },
+      diagramarrow/.style={-Latex, thick}
+    }
+
+    % Export the Sprint 3 sequence diagrams from sprint-sequence-diagrams.puml using:
+    % s3-backend-chatbot-catalog-search.png
+    % s3-backend-ai-description.png
+    % s3-frontend-chatbot-product-cards.png
+    % s3-frontend-ai-description.png
+    %
+    % Export the remaining Sprint 3 diagrams from diagram-sources-sprint3.md using:
+    % sprint3-usecase.png
+    % s3-ai-workflow.png
+    % s3-controllers-layer.png
+    % s3-services-layer.png
+    % s3-repositories-layer.png
+    % s3-retro-ai-data-flow.png
+    % s3-api-chatbot.png
+    % s3-api-homepage.png
+    % s3-api-review.png
+    % s3-api-admin-intelligence.png
+
+    \begin{document}
+\fi
+
+\ifdefined\FULLREPORT\else
+    \setcounter{chapter}{4}
+    \setcounter{page}{65}
+
+    \clearpage
+    \thispagestyle{empty}
+    \vspace*{\fill}
+    \begin{center}
+      {\Huge\bfseries Chapter 4\par}
+      \vspace{0.8cm}
+      {\LARGE\bfseries Sprint 3: Intelligent Features \par}
+    \end{center}
+    \vspace*{\fill}
+    \clearpage
+\fi
+
+
+    \section*{Introduction}
+    \addcontentsline{toc}{section}{Introduction}
+    This chapter presents the work completed during Sprint~3. In this sprint, we developed the platform's intelligent features: the AI (Artificial Intelligence) assistant, real product suggestions, homepage management, product reviews, and the analytics dashboard for administrators.
+
+    \section{Sprint Backlog}
+
+    Table~\ref{tab:sprint3-backlog} lists the user stories selected for Sprint~3 with their detailed tasks, assigned team member, and estimated period for each task.
+
+    \begin{longtable}{|p{4.3cm}|p{6.2cm}|p{2cm}|p{1.4cm}|}
+    \caption{Sprint~3 backlog}\label{tab:sprint3-backlog}\\
+    \hline
+    \rowcolor{apiFirstCol}
+    \textbf{User Story} & \textbf{Task} & \textbf{Team Member} & \textbf{Period (days)} \\
+    \hline
+    \endfirsthead
+    \hline
+    \rowcolor{apiFirstCol}
+    \textbf{User Story} & \textbf{Task} & \textbf{Team Member} & \textbf{Period (days)} \\
+    \hline
+    \endhead
+    \hline
+    \endfoot
+    \hline
+    \endlastfoot
+    \multirow{2}{4.3cm}{As a user, I can use the AI (Artificial Intelligence) assistant during navigation} & Backend: create the chatbot conversation model, chat endpoints, and authenticated request handling. & Mokhtar & 2 \\
+    \cline{2-4}
+    & Frontend and integration: build the floating chatbot widget, conversation state, loading state, and API (Application Programming Interface) connection. & Bessem & 1 \\
+    \hline
+    \multirow{2}{4.3cm}{As a user, I can ask the assistant for product suggestions} & Backend: design the catalog-aware prompt flow and connect the assistant to product search parameters. & Mokhtar & 2 \\
+    \cline{2-4}
+    & Frontend: support suggestion questions from the chatbot widget and display useful assistant responses. & Bessem & 1 \\
+    \hline
+    \multirow{2}{4.3cm}{As a user, I can receive suggestions as clickable product cards} & Backend: format product suggestion responses with product id, title, image, price, and navigation link. & Mokhtar & 1 \\
+    \cline{2-4}
+    & Frontend: render clickable product cards inside the assistant conversation and connect each card to the detail page. & Bessem & 1 \\
+    \hline
+    \multirow{2}{4.3cm}{As a user, I receive only real product results} & Backend: force the assistant to use the product search tool before recommending products and handle empty catalog results. & Bessem & 2 \\
+    \cline{2-4}
+    & Backend and integration: normalize catalog results, price filters, and fallback messages before sending them to the widget. & Mokhtar & 1 \\
+    \hline
+    \multirow{2}{4.3cm}{As an admin, I can generate product descriptions} & Backend: create the product description generation endpoint using product attributes and category context. & Bessem & 2 \\
+    \cline{2-4}
+    & Frontend and integration: add the AI (Artificial Intelligence) Fill Description action to the product form and place generated content in the editor. & Mokhtar & 1 \\
+    \hline
+    \multirow{2}{4.3cm}{As an admin, I can configure the homepage hero banner} & Backend: create the homepage configuration service, hero slide persistence, and image upload endpoint. & Mokhtar & 2 \\
+    \cline{2-4}
+    & Frontend: build the hero editor with slide fields, image upload, preview, and save action. & Bessem & 1 \\
+    \hline
+    \multirow{2}{4.3cm}{As a user, I can rate and review products} & Backend: create the review and rating model, product review endpoints, and ownership rules. & Bessem & 2 \\
+    \cline{2-4}
+    & Frontend and integration: add rating controls, review actions, review list, and top-rated product display on the homepage. & Mokhtar & 1 \\
+    \hline
+    \multirow{2}{4.3cm}{As an admin, I can access the analytics dashboard} & Backend: create analytics services for revenue, orders, customers, products, and review indicators. & Mokhtar & 2 \\
+    \cline{2-4}
+    & Frontend: build the analytics dashboard with cards, charts, tables, and data refresh states. & Bessem & 1 \\
+    \hline
+    \multirow{2}{4.3cm}{Final integration and sprint stabilization} & Full-stack: connect chatbot, homepage, reviews, analytics, and generated content into the final Sprint~3 build. & Team & 1 \\
+    \cline{2-4}
+    & Full-stack: refine error states, permissions, visual consistency, and data refresh behavior across the Sprint~3 features. & Bessem & 1 \\
+    \hline
+    \end{longtable}
+
+    % ----------------------------------------------------------------------------
+    % ANALYSIS ACTIVITY
+    % ----------------------------------------------------------------------------
+
+    \section{Analysis Activity}
+
+    \subsection{Use Case Diagram}
+
+    Figure~\ref{fig:sprint3-usecase} presents the Sprint~3 use case diagram. It shows the interactions between the visitor or customer, the administrator, the AI (Artificial Intelligence) service, and the system features added in this sprint.
+
+\begin{figure}[H]
+    \centering
+    \hspace*{-0.09\linewidth}
+    \includegraphics[width=1.18\linewidth]{sprint3-usecase.png}
+    \caption{Sprint~3 use cases}
+    \label{fig:sprint3-usecase}
+\end{figure}
+
+\figurenote{Export the Sprint~3 use case diagram from \texttt{rapport/diagram-sources-sprint3.md}.}
+
+    \subsubsection{Chat with the AI (Artificial Intelligence) Assistant}
+
+    \begin{itemize}[leftmargin=1.2cm]
+        \item \textbf{Actor:} Visitor or Customer
+        \item \textbf{Description:} The user can open the chatbot, ask a question in simple language, and receive a helpful answer.
+        \item \textbf{Scenario steps:}
+    \end{itemize}
+    \begin{enumerate}[leftmargin=1.5cm]
+        \item The user opens the floating chatbot widget from any storefront page.
+        \item The user enters a prompt and submits it.
+        \item The frontend sends the prompt and the current session identifier to the chatbot API (Application Programming Interface).
+        \item The backend validates the payload and restores recent session history.
+        \item The AI (Artificial Intelligence) service processes the request and produces a response.
+        \item The response is returned to the frontend and displayed in the conversation panel.
+    \end{enumerate}
+
+    \subsubsection{Receive Product Suggestions as Clickable Cards}
+
+    \begin{itemize}[leftmargin=1.2cm]
+        \item \textbf{Actor:} Visitor or Customer
+        \item \textbf{Description:} The assistant can search the store catalog and return matching products as clickable cards with the main product information.
+        \item \textbf{Scenario steps:}
+    \end{itemize}
+    \begin{enumerate}[leftmargin=1.5cm]
+        \item The user asks for a product recommendation, such as a budget GPU (Graphics Processing Unit) or a gaming monitor.
+        \item The backend assistant invokes the \texttt{search\_products} tool.
+        \item The retrieval service searches the database using these filters.
+        \item The matching products are prepared as product cards.
+        \item The AI (Artificial Intelligence) final response and the product cards are returned together.
+        \item The user clicks one of the cards to open the associated product detail page.
+    \end{enumerate}
+
+    \subsubsection{Generate Product Description}
+
+    \begin{itemize}[leftmargin=1.2cm]
+        \item \textbf{Actor:} Administrator
+        \item \textbf{Description:} The administrator can generate a product description automatically from the data entered in the product form.
+        \item \textbf{Scenario steps:}
+    \end{itemize}
+    \begin{enumerate}[leftmargin=1.5cm]
+        \item The administrator opens the create or edit product form.
+        \item The administrator enters the product name and optional metadata such as category, brand, price, and stock.
+        \item The administrator clicks the "AI (Artificial Intelligence) Fill Description" action.
+        \item The frontend sends the current product metadata to the generation endpoint.
+        \item The backend checks the data and builds the description.
+        \item The generated description is returned and inserted into the form.
+    \end{enumerate}
+
+    \subsubsection{Configure Homepage Hero Banner}
+
+    \begin{itemize}[leftmargin=1.2cm]
+        \item \textbf{Actor:} Administrator
+        \item \textbf{Description:} The administrator can manage the hero slides shown on the homepage, including the text, button, link, and image.
+        \item \textbf{Scenario steps:}
+    \end{itemize}
+    \begin{enumerate}[leftmargin=1.5cm]
+        \item The administrator opens the homepage hero management page.
+        \item The system loads the current hero slides or creates the default version if no data exists.
+        \item The administrator edits the slide fields and optionally uploads a new hero image.
+        \item The image is validated and stored on the backend.
+        \item The administrator saves the ordered list of slides.
+        \item The storefront homepage uses the updated configuration on the next load.
+    \end{enumerate}
+
+    \subsubsection{Submit or Update a Product Review}
+
+    \begin{itemize}[leftmargin=1.2cm]
+        \item \textbf{Actor:} Customer
+        \item \textbf{Description:} The authenticated customer can write one review for a product, update it later, or delete it.
+        \item \textbf{Scenario steps:}
+    \end{itemize}
+    \begin{enumerate}[leftmargin=1.5cm]
+        \item The customer opens a product detail page.
+        \item The page loads the current reviews and rating statistics.
+        \item The customer selects a rating and enters a comment.
+        \item The frontend sends the review payload to the review API (Application Programming Interface).
+        \item The backend checks that the product exists and that the same user did not already add another review for that product.
+        \item The review is created or updated and the refreshed review list is returned.
+    \end{enumerate}
+
+    \subsubsection{View Top-Rated Products on the Homepage}
+
+    \begin{itemize}[leftmargin=1.2cm]
+        \item \textbf{Actor:} Visitor or Customer
+        \item \textbf{Description:} The homepage can display the best-rated products while keeping the correct prices after promotions.
+        \item \textbf{Scenario steps:}
+    \end{itemize}
+    \begin{enumerate}[leftmargin=1.5cm]
+        \item The homepage requests the list of top-rated products.
+        \item The backend calculates the average rating and the total number of reviews.
+        \item Active pricing rules are resolved for the selected products.
+        \item The homepage displays the resulting cards with rating badges and final prices.
+    \end{enumerate}
+
+    \subsubsection{Access the Analytics Dashboard}
+
+    \begin{itemize}[leftmargin=1.2cm]
+        \item \textbf{Actor:} Administrator
+        \item \textbf{Description:} The administrator can open a dashboard that shows the main store numbers and charts.
+        \item \textbf{Scenario steps:}
+    \end{itemize}
+    \begin{enumerate}[leftmargin=1.5cm]
+        \item The administrator opens the dashboard page.
+        \item The frontend sends a request to the analytics endpoint with an administrator token.
+        \item The backend checks the administrator role and starts the analytics service.
+        \item The service collects counts, revenue data, order status data, and stock alerts from the database.
+        \item The computed dataset is returned to the frontend.
+        \item The dashboard renders charts, KPI (Key Performance Indicator) cards, and operational panels.
+    \end{enumerate}
+
+    \subsection{API (Application Programming Interface) Specification}
+
+    \begin{longtable}{|p{5.1cm}|p{1.7cm}|p{4.7cm}|p{4.2cm}|}
+    \caption{Chatbot endpoints}\label{tab:s3-api-chatbot}\\
+    \hline
+    \rowcolor{apiFirstCol}
+    \textbf{Endpoint} & \textbf{Method} & \textbf{Parameters} & \textbf{Description} \\
+    \hline
+    \endfirsthead
+    \hline
+    \rowcolor{apiFirstCol}
+    \textbf{Endpoint} & \textbf{Method} & \textbf{Parameters} & \textbf{Description} \\
+    \hline
+    \endhead
+    \hline
+    \endfoot
+    \hline
+    \endlastfoot
+    \texttt{/api/chatbot/models} & GET & \texttt{--} & Return the available chatbot models and the default model \\
+    \hline
+    \texttt{/api/chatbot/chat} & POST & Body: \texttt{prompt}, optional \texttt{model}, optional \texttt{system}, optional \texttt{sessionId} & Send a prompt to the assistant and receive the reply plus optional product cards \\
+    \hline
+    \end{longtable}
+
+    \begin{longtable}{|p{5.1cm}|p{1.7cm}|p{4.7cm}|p{4.2cm}|}
+    \caption{Homepage configuration endpoints}\label{tab:s3-api-homepage}\\
+    \hline
+    \rowcolor{apiFirstCol}
+    \textbf{Endpoint} & \textbf{Method} & \textbf{Parameters} & \textbf{Description} \\
+    \hline
+    \endfirsthead
+    \hline
+    \rowcolor{apiFirstCol}
+    \textbf{Endpoint} & \textbf{Method} & \textbf{Parameters} & \textbf{Description} \\
+    \hline
+    \endhead
+    \hline
+    \endfoot
+    \hline
+    \endlastfoot
+    \texttt{/api/homepage-config} & GET & \texttt{--} & Return the stored homepage hero configuration or create the default one \\
+    \hline
+    \texttt{/api/homepage-config/
+    upload-hero-image} & POST & Body: \texttt{fileName}, \texttt{fileData} & Upload a hero banner image (\texttt{ADMIN}, administrator role) \\
+    \hline
+    \texttt{/api/homepage-config} & PUT & Body: \texttt{heroSlides[]} & Update the ordered set of hero slides (\texttt{ADMIN}, administrator role) \\
+    \hline
+    \end{longtable}
+
+    \begin{longtable}{|p{5.1cm}|p{1.7cm}|p{4.7cm}|p{4.2cm}|}
+    \caption{Review endpoints}\label{tab:s3-api-review}\\
+    \hline
+    \rowcolor{apiFirstCol}
+    \textbf{Endpoint} & \textbf{Method} & \textbf{Parameters} & \textbf{Description} \\
+    \hline
+    \endfirsthead
+    \hline
+    \rowcolor{apiFirstCol}
+    \textbf{Endpoint} & \textbf{Method} & \textbf{Parameters} & \textbf{Description} \\
+    \hline
+    \endhead
+    \hline
+    \endfoot
+    \hline
+    \endlastfoot
+    \texttt{/api/reviews/top-rated} & GET & Query: optional \texttt{limit} & Return the best-rated products with resolved pricing \\
+    \hline
+    \texttt{/api/reviews/product/
+    :
+    productId} & GET & Path: \texttt{productId} & Return reviews and rating statistics for one product \\
+    \hline
+    \texttt{/api/reviews/product
+    /:productId} & POST & Path: \texttt{productId}; Body: \texttt{rating}, \texttt{comment} & Create a review for the product (authenticated user) \\
+    \hline
+    \texttt{/api/reviews/:id} & PUT & Path: \texttt{id}; Body: optional \texttt{rating}, optional \texttt{comment} & Update an existing review owned by the authenticated user \\
+    \hline
+    \texttt{/api/reviews/:id} & DELETE & Path: \texttt{id} & Delete a review owned by the user or by an administrator \\
+    \hline
+    \end{longtable}
+
+    \begin{longtable}{|p{5.1cm}|p{1.7cm}|p{4.7cm}|p{4.2cm}|}
+    \caption{Analytics and AI (Artificial Intelligence) content endpoints}\label{tab:s3-api-analytics-content}\\
+    \hline
+    \rowcolor{apiFirstCol}
+    \textbf{Endpoint} & \textbf{Method} & \textbf{Parameters} & \textbf{Description} \\
+    \hline
+    \endfirsthead
+    \hline
+    \rowcolor{apiFirstCol}
+    \textbf{Endpoint} & \textbf{Method} & \textbf{Parameters} & \textbf{Description} \\
+    \hline
+    \endhead
+    \hline
+    \endfoot
+    \hline
+    \endlastfoot
+    \texttt{/api/analytics/overview} & GET & \texttt{--} & Return the aggregated dashboard dataset (\texttt{ADMIN}, administrator role) \\
+    \hline
+    \texttt{/api/products/generate
+    -content} & POST & Body: \texttt{name}, optional \texttt{sku}, optional \texttt{categoryName}, optional \texttt{brandName}, optional \texttt{price}, optional \texttt{stock} & Generate a product description for the admin form (\texttt{ADMIN}, administrator role) \\
+    \hline
+    \end{longtable}
+
+    % ----------------------------------------------------------------------------
+    % DESIGN ACTIVITY
+    % ----------------------------------------------------------------------------
+
+    \section{Design Activity}
+    \label{sec:design-activity-s3}
+
+ 
+
+    \subsection{Sequence Diagrams}
+
+    \noindent The following figures present only the most important sequence diagrams for Sprint~3. They focus on the AI (Artificial Intelligence) assistant and the Artificial Intelligence-assisted product content generation flows.
+
+
+        \subsubsection{Backend}
+
+    Figure~\ref{fig:s3-backend-chatbot-catalog-search} shows the main backend flow of the AI (Artificial Intelligence) assistant, from the user message to the catalog search and the final answer.
+
+\begin{figure}[H]
+    \centering
+    \hspace*{-0.09\linewidth}
+    \includegraphics[width=1.18\linewidth]{s3-backend-chatbot-catalog-search.png}
+    \caption{AI (Artificial Intelligence) assistant flow}
+    \label{fig:s3-backend-chatbot-catalog-search}
+\end{figure}
+
+
+
+    Figure~\ref{fig:s3-backend-ai-description} shows the backend flow used to generate a product description from the administrator's product data.
+
+\begin{figure}[H]
+    \centering
+    \hspace*{-0.09\linewidth}
+    \includegraphics[width=1.18\linewidth]{s3-backend-ai-description.png}
+    \caption{AI (Artificial Intelligence) description flow}
+    \label{fig:s3-backend-ai-description}
+\end{figure}
+
+
+        \subsubsection{Frontend}
+
+    Figure~\ref{fig:s3-frontend-chatbot-product-cards} shows the frontend flow of the chatbot widget, including sending the prompt, showing messages, and displaying product cards.
+
+\begin{figure}[H]
+    \centering
+    \hspace*{-0.09\linewidth}
+    \includegraphics[width=1.18\linewidth]{s3-frontend-chatbot-product-cards.png}
+    \caption{Chatbot cards flow}
+    \label{fig:s3-frontend-chatbot-product-cards}
+\end{figure}
+
+    Figure~\ref{fig:s3-frontend-ai-description} shows the frontend flow of the AI (Artificial Intelligence) Fill Description action in the administrator product form.
+
+\begin{figure}[H]
+    \centering
+    \hspace*{-0.09\linewidth}
+    \includegraphics[width=1.00\linewidth]{s3-frontend-ai-description.png}
+    \caption{AI (Artificial Intelligence) fill flow}
+    \label{fig:s3-frontend-ai-description}
+\end{figure}
+
+    \subsection{Class Diagrams}
+
+
+    Figure~\ref{fig:s3-controllers-layer} presents the Sprint~3 controller classes and the handlers used by the intelligent, review, homepage, and analytics features.
+
+    \reportfigure{0.98\textwidth}{s3-controllers-layer.png}{Sprint~3 controller class diagram}{fig:s3-controllers-layer}{Export this image from \texttt{rapport/chapter2-3-4-sprint-layered-class-diagrams.md}.}
+
+    Figure~\ref{fig:s3-services-layer} presents the Sprint~3 service classes used for chatbot communication, product retrieval, session memory, AI (Artificial Intelligence) product descriptions, reviews, homepage configuration, and dashboard analytics.
+
+    \reportfigure{0.98\textwidth}{s3-services-layer.png}{Sprint~3 service class diagram}{fig:s3-services-layer}{Export this image from \texttt{rapport/chapter2-3-4-sprint-layered-class-diagrams.md}.}
+
+    Figure~\ref{fig:s3-repositories-layer} presents the Sprint~3 repository and direct data-access classes used for reviews, product lookup, homepage configuration, chatbot product search, and analytics queries.
+
+    \reportfigure{0.98\textwidth}{s3-repositories-layer.png}{Sprint~3 repository and data-access class diagram}{fig:s3-repositories-layer}{Export this image from \texttt{rapport/chapter2-3-4-sprint-layered-class-diagrams.md}.}
+
+    % ----------------------------------------------------------------------------
+    % CODING ACTIVITY
+    % ----------------------------------------------------------------------------
+
+    \section{Coding Activity}
+
+    Figure~\ref{fig:s3-code-chatbot-service} presents the chatbot service with the API (Application Programming Interface) configuration, system prompt, and search tool used by the AI (Artificial Intelligence) assistant.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=1.00\textwidth]{s3-code-chatbot-service.png}
+        \caption{Chatbot service code}
+        \label{fig:s3-code-chatbot-service}
+    \end{figure}
+
+    % ----------------------------------------------------------------------------
+    % REALIZATION ACTIVITY
+    % ----------------------------------------------------------------------------
+
+\section{Realization Activity}
+
+\subsection{Website Screens}
+
+Figure~\ref{fig:s3-admin-homepage-heroes} presents the homepage hero administration page, accessible at \url{http://localhost:3000/admin/homepage}.
+
+\reporturlfigure{0.99\textwidth}{s3-admin-homepage-heroes.png}{Homepage hero editor page}{fig:s3-admin-homepage-heroes}{Export the administrator homepage hero management screenshot here.}{http://localhost:3000/admin/homepage}
+
+Figure~\ref{fig:s3-homepage-page} presents the updated hero section on the public homepage, accessible at \url{http://localhost:3000/}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{homepage.png}
+    \caption{Homepage hero}
+    \label{fig:s3-homepage-page}
+\end{figure}
+
+Figure~\ref{fig:s3-chatbot-page} presents the Oggy AI (Artificial Intelligence) assistant answering with real product cards, accessible at \url{http://localhost:3000/}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{chatbot.png}
+    \caption{Oggy assistant}
+    \label{fig:s3-chatbot-page}
+\end{figure}
+
+Figure~\ref{fig:s3-admin-ai-description} presents the AI (Artificial Intelligence) Fill Description feature, accessible at \url{http://localhost:3000/admin/products/new}.
+
+\reporturlfigure{0.95\textwidth}{s3-admin-ai-description.png}{Add product page with AI (Artificial Intelligence) Fill Description feature}{fig:s3-admin-ai-description}{Export the administrator add product page screenshot showing the Artificial Intelligence-generated product description feature.}{http://localhost:3000/admin/products/new}
+
+Figure~\ref{fig:s3-product-detail-page} presents the product detail page where users can add ratings and reviews, accessible at \url{http://localhost:3000/product-page}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{product-detail.png}
+    \caption{Product reviews page}
+    \label{fig:s3-product-detail-page}
+\end{figure}
+
+\subsection{Testing Validation}
+
+Figure~\ref{fig:s3-postman-add-rating} presents the Postman test for the POST request used to add a rating.
+
+\reportfigure{0.72\textwidth}{s3-postman-add-rating.png}{Postman test with POST method: add rating endpoint}{fig:s3-postman-add-rating}{Export the Sprint~3 Postman capture for \texttt{POST /api/reviews/product/:productId}.}
+
+Figure~\ref{fig:s3-postman-get-all-ratings} presents the Postman test for the GET request used to load all ratings of a product.
+
+\reportfigure{0.70\textwidth}{s3-postman-get-all-ratings.png}{Postman test with GET method: get all ratings endpoint}{fig:s3-postman-get-all-ratings}{Export the Sprint~3 Postman capture for \texttt{GET /api/reviews/product/:productId}.}
+
+
+
+
+    % ----------------------------------------------------------------------------
+    % RETROSPECTIVE
+    % ----------------------------------------------------------------------------
+
+\section{Sprint Retrospective}
+
+At first, when we integrated the AI (Artificial Intelligence) assistant, it sometimes gave general answers instead of using our database. For example, it could mention products, prices, or availability that were not actually present in our store. We analyzed the problem and found that product questions must pass through a controlled search step before the assistant writes the final answer. We adapted the architecture so the assistant asks the backend for real catalog data, then uses only the returned products to answer the user.
+
+\reportfigure{0.99\textwidth}{s3-retro-ai-data-flow.png}{AI (Artificial Intelligence) assistant architecture enforcing real product data retrieval before response generation}{fig:s3-retro-ai-data-flow}{PlantText diagram illustrating how the AI (Artificial Intelligence) retrieves product data from the database before generating responses.}
+
+Figure~\ref{fig:s3-retro-ai-data-flow} presents the corrected architecture. The chatbot receives the question, the AI (Artificial Intelligence) requests a product search when needed, the backend searches the database with Prisma, and the final answer is built from the returned products. This change made the assistant more reliable because it now gives results based on the real catalog.
+
+    % ----------------------------------------------------------------------------
+    % CONCLUSION
+    % ----------------------------------------------------------------------------
+
+    \section*{Conclusion}
+    \addcontentsline{toc}{section}{Conclusion}
+
+    Sprint~3 completed the intelligent and administrative parts of the platform. The delivered features include an AI (Artificial Intelligence) assistant linked to the real catalog, product description generation for administrators, editable homepage hero content, a full review flow, and an analytics dashboard.
+
+    These features improved both sides of the system. Customers get better help when searching for products, and administrators get more control over the homepage and a clearer view of store activity. In short, Sprint~3 made the platform smarter for users and easier to manage for administrators.
+
+    \clearpage
+    \thispagestyle{empty}
+    \vspace*{\fill}
+    \begin{center}
+      {\Huge\bfseries General Conclusion\par}
+    \end{center}
+    \vspace*{\fill}
+    \clearpage
+
+    \chapter*{General Conclusion}
+    \addcontentsline{toc}{chapter}{General Conclusion}
+
+    To conclude this internship, we designed and developed a smart e-commerce platform. This project helped us build and launch a complete web system with important features for a good user experience. These features include user login, product catalog, cart system, checkout, Stripe payment, order tracking, and reviews. We also built an admin dashboard. Additionally, adding an AI assistant, generating product descriptions automatically, and tracking stats helped make the platform better for both customers and admins.
+
+    This internship was a great opportunity for us to apply the skills we learned during our studies, mixing technical coding, design, and practical work.
+
+    For future improvements, the platform could include features like smart product recommendations, live delivery tracking, and PDF invoice generation. These upgrades will help users get better suggestions and track their orders easily, making the website even more professional.
+
+    In conclusion, this final project was a very useful experience. It allowed us to practice our knowledge, solve real programming problems, and build a high-quality website. We are proud of this work and we believe it will bring positive results for the company and its customers.
+
+    % =========================================================================
+    % VERSION FRANÇAISE (Décommenter si le rapport final doit être rédigé en français)
+    % =========================================================================
+    % \chapter*{Conclusion générale}
+    % \addcontentsline{toc}{chapter}{Conclusion générale}
+    %
+    % Au terme de ce stage, nous avons conçu et développé la plateforme e-commerce intelligente dédiée aux composants PC et produits technologiques. Ce projet a permis de développer et d'héberger une solution complète intégrant les fonctionnalités essentielles à une expérience utilisateur fluide : authentification des utilisateurs, consultation du catalogue, gestion du panier, processus de commande (checkout), paiement en ligne sécurisé avec Stripe, suivi des commandes et avis produits, ainsi qu'un tableau de bord administratif. L'ajout d'un assistant IA interactif, de la génération automatique des descriptions de produits et d'un suivi analytique en temps réel a renforcé la valeur ajoutée de la plateforme en guidant les clients et en aidant les administrateurs à gérer les activités de la boutique.
+    %
+    % Ce travail a représenté une opportunité précieuse pour mettre en pratique les compétences acquises tout au long de notre formation, en conciliant aspects techniques, ergonomiques et opérationnels.
+    %
+    % En perspective, les évolutions majeures envisagées pour la plateforme résident dans l'intégration d'algorithmes de recommandation avancés, le suivi des livraisons en temps réel et la génération de factures en ligne. Ces perspectives permettraient de rendre la solution encore plus complète et plus proche d'un produit commercial réel.
+    %
+    % En conclusion, ce projet de fin d'études a été une expérience enrichissante qui nous a permis de consolider nos acquis, de relever des défis techniques réels et de contribuer au développement d'une solution à forte valeur ajoutée. Nous sommes fiers d'avoir participé à sa réalisation et confiants quant à l'impact positif que ce travail pourra avoir aussi bien pour la société d'accueil que pour ses clients.
+    % =========================================================================
+
+    \clearpage
+    \chapter*{Webographie}
+    \addcontentsline{toc}{chapter}{Webographie}
+
+    The following online resources were consulted during the design and development of the project:
+
+    \begin{itemize}[leftmargin=1.2cm]
+        \item \url{https://nextjs.org/docs} (date de dernière consultation: 01/06/2026)
+        \item \url{https://react.dev/reference/react} (date de dernière consultation: 15/06/2026)
+        \item \url{https://www.typescriptlang.org/docs/} (date de dernière consultation: 19/06/2026)
+        \item \url{https://nodejs.org/docs/latest/api/} (date de dernière consultation: 04/06/2026)
+        \item \url{https://expressjs.com/} (date de dernière consultation: 01/06/2026)
+        \item \url{https://www.prisma.io/docs} (date de dernière consultation: 15/06/2026)
+        \item \url{https://www.postgresql.org/docs/} (date de dernière consultation: 10/06/2026)
+        \item \url{https://docs.docker.com/} (date de dernière consultation: 08/06/2026)
+        \item \url{https://docs.docker.com/compose/} (date de dernière consultation: 08/06/2026)
+        \item \url{https://docs.stripe.com/payments/checkout} (date de dernière consultation: 20/05/2026)
+        \item \url{https://www.jwt.io/introduction} (date de dernière consultation: 10/05/2026)
+        \item \url{https://github.com/dcodeIO/bcrypt.js} (date de dernière consultation: 01/06/2026)
+        \item \url{https://zod.dev/} (date de dernière consultation: 07/06/2026)
+        \item \url{https://nodemailer.com/about/} (date de dernière consultation: 06/06/2026)
+        \item \url{https://tailwindcss.com/docs} (date de dernière consultation: 20/05/2026)
+        \item \url{https://github.com/ollama/ollama/blob/main/docs/api.md} (date de dernière consultation: 15/06/2026)
+        \item \url{https://axios-http.com/docs/intro} (date de dernière consultation: 01/06/2026)
+        \item \url{https://www.planttext.com/} (date de dernière consultation: 03/06/2026)
+        \item \url{http://www.plantuml.com/} (date de dernière consultation: 03/06/2026)
+        \item \url{https://www.figma.com/} (date de dernière consultation: 12/05/2026)
+        \item \url{https://www.postman.com/} (date de dernière consultation: 22/05/2026)
+        \item \url{https://github.com/} (date de dernière consultation: 06/06/2026)
+        \item \url{https://www.pgadmin.org/} (date de dernière consultation: 18/05/2026)
+        \item \url{https://www.overleaf.com/} (date de dernière consultation: 08/06/2026)
+    \end{itemize}
+
+\ifdefined\FULLREPORT\else
+    \end{document}
+\fi
+ 

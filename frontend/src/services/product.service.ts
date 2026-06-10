@@ -36,6 +36,7 @@ export class ProductService {
     minPrices.forEach(value => params.append('minPrice', value == null ? '' : String(value)))
     maxPrices.forEach(value => params.append('maxPrice', value == null ? '' : String(value)))
     if (filters.search)     params.append('search',     filters.search)
+    if (filters.promoOnly)  params.append('promoOnly',  'true')
     if (filters.sortBy)     params.append('sortBy',     filters.sortBy)
 
     const query = params.toString()

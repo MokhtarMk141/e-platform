@@ -1,0 +1,486 @@
+\ifdefined\FULLREPORT\else
+\documentclass[12pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[french,english]{babel}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{pdflscape}
+\geometry{margin=1in}
+
+\setlength{\parindent}{1.5em}
+\usepackage{indentfirst}
+
+\graphicspath{{./}{./vertopal_c2a19ad91d814503ad6eefd55ac22ae8/media/}{./screenshots/}{./docs/screenshots/}}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric}
+
+\lstset{
+    basicstyle=\small\ttfamily,
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny,
+    tabsize=2,
+    backgroundcolor=\color{gray!5}
+}
+
+\setlist[enumerate,1]{label=\alph*)}
+\newcounter{subsubsubsection}[subsubsection]
+\renewcommand{\thesubsubsubsection}{\thesubsubsection.\arabic{subsubsubsection}}
+\newcommand{\subsubsubsection}[1]{\refstepcounter{subsubsubsection}\vspace{0.3cm}\noindent\textbf{\thesubsubsubsection\quad #1}\par}
+\makeatletter
+\def\@makechapterhead#1{%
+  \vspace*{40\p@}%
+  {\parindent \z@ \raggedright \normalfont
+    \interlinepenalty\@M
+    \Huge \bfseries #1\par\nobreak
+    \vskip 30\p@
+  }}
+\def\@makeschapterhead#1{%
+  \vspace*{40\p@}%
+  {\parindent \z@ \raggedright \normalfont
+    \interlinepenalty\@M
+    \Huge \bfseries #1\par\nobreak
+    \vskip 30\p@
+  }}
+\makeatother
+
+\renewcommand{\thesection}{\Roman{section}}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{4}
+
+\definecolor{diagblue}{RGB}{230,240,252}
+\definecolor{diaggreen}{RGB}{230,244,234}
+\definecolor{diagorange}{RGB}{252,239,223}
+\definecolor{diaggray}{RGB}{245,245,245}
+
+\tikzset{
+  umlclass/.style={
+    draw,
+    rounded corners=3pt,
+    fill=diagblue,
+    align=left,
+    inner sep=6pt,
+    minimum width=3.4cm
+  },
+  compbox/.style={
+    draw,
+    rounded corners=3pt,
+    fill=diaggreen,
+    align=center,
+    inner sep=6pt,
+    minimum width=3cm,
+    minimum height=1cm
+  },
+  deploybox/.style={
+    draw,
+    rounded corners=3pt,
+    fill=diagorange,
+    align=center,
+    inner sep=6pt,
+    minimum width=3.1cm,
+    minimum height=1cm
+  },
+  packagebox/.style={
+    draw,
+    rounded corners=4pt,
+    fill=diaggray,
+    inner sep=10pt
+  },
+  diagramarrow/.style={-Latex, thick}
+}
+
+\newcommand{\reportplaceholder}[2]{%
+  \fbox{%
+    \parbox[c][5.2cm][c]{0.88\textwidth}{\centering
+      \textbf{Image to add}\\[0.25cm]
+      \texttt{#1}\\[0.2cm]
+      #2
+    }%
+  }%
+}
+
+\newcommand{\reportfigure}[5]{%
+\begin{figure}[H]
+    \centering
+    \IfFileExists{#2}{
+        \includegraphics[width=#1]{#2}
+    }{
+        \reportplaceholder{#2}{#5}
+    }
+    \caption{#3}
+    \label{#4}
+\end{figure}
+}
+
+\newcommand{\sequencediagrampage}[4]{%
+\begin{landscape}
+    \thispagestyle{plain}
+    \noindent Figure~\ref{#1} #2\par
+
+    \vspace{0.2cm}
+    \begin{center}
+        \includegraphics[width=\linewidth,height=0.88\textheight,keepaspectratio]{#3}
+        \captionof{figure}{#4}
+        \label{#1}
+    \end{center}
+\end{landscape}
+}
+
+\begin{document}
+\fi
+
+\ifdefined\FULLREPORT\else
+\setcounter{chapter}{1}
+\setcounter{page}{9}
+
+\clearpage
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{center}
+  {\Huge\bfseries Chapter 1\par}
+  \vspace{0.8cm}
+  {\LARGE\bfseries General Project Presentation\par}
+\end{center}
+\vspace*{\fill}
+\clearpage
+\fi
+
+
+
+\clearpage
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+
+The development of a web application requires a preliminary study to define the project's objectives, understand user needs, and identify the technical and organizational context. This chapter presents the general framework of the project, including the host company, the internship context, the project topic, the identified problem, and the proposed solution. It also outlines the system requirements, architecture, development methodology, and project schedule.
+
+\section{About the company}
+
+\subsection{Company Overview}
+
+The host company is \textbf{Sofflex}, a Tunisian company specializing in information technology and digital services. Founded in 2019 and based in Sfax, Tunisia, Sofflex is composed of a team of skilled and motivated developers. The company focuses on delivering customized software solutions tailored to the specific needs of its clients.
+
+Sofflex supports businesses in their digital transformation by providing modern, efficient, and scalable digital solutions. Despite its relatively small size, the company offers a dynamic and collaborative working environment, which enables it to respond quickly and effectively to both local and international client needs.
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.3\textwidth]{image2.png}
+    \caption{Sofflex logo}
+    \label{fig:sofflex-logo}
+\end{figure}
+
+\subsection{SOFFLEX Services}
+
+Sofflex offers a range of services covering several areas of digital engineering:
+
+\subsubsection{UX/UI (User Experience/User Interface) Design}
+
+Sofflex provides UX/UI (User Experience/User Interface) design services aimed at creating intuitive, accessible, and visually attractive interfaces for web and mobile applications. The objective is to ensure a high-quality user experience across different types of devices.
+
+\subsubsection{Web and Mobile Development}
+
+The company develops responsive, secure, and scalable web and mobile applications using modern technologies. These solutions are designed to provide reliability, performance, and maintainability.
+
+\subsubsection{Desktop Application Development}
+
+Sofflex also designs desktop applications for operating systems such as Windows, macOS, and Linux. These applications may serve either internal organizational needs or customer-facing business functions.
+
+\subsubsection{Artificial Intelligence Services}
+
+The company integrates artificial intelligence into its solutions through services such as chatbots, automation tools, predictive analytics, and intelligent recommendation systems. These solutions are intended to improve efficiency and enhance user experience.
+
+\subsubsection{Digital Solutions and Software Engineering}
+
+Sofflex supports companies in the design, implementation, and evolution of digital platforms such as SaaS products, marketplaces, and enterprise systems. It also offers dedicated development teams for long-term project support.
+
+\subsubsection{Creative Services and Video Production}
+
+In addition to software development, Sofflex offers creative services related to digital content creation and video production.
+
+\subsection{Organizational Structure}
+
+Figure~\ref{fig:org-chart} presents the organizational chart of \textbf{Sofflex}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{image3.png}
+    \caption{Sofflex organization}
+    \label{fig:org-chart}
+\end{figure}
+
+\section{Internship Context and Project Presentation}
+
+During our final-year internship at Sofflex, we were assigned to design and develop a smart e-commerce platform dedicated to PC and tech products. Our work covered the technical foundation of the solution, the customer storefront, the administrative back-office, and the intelligent services used to guide product discovery and platform supervision.
+
+The project consists of developing a complete e-commerce web platform that supports product browsing, user accounts, cart management, checkout, payment, order tracking, and product reviews. It also provides an administration area for managing products, categories, brands, promotions, customers, orders, homepage content, and analytics.
+
+The platform also includes intelligent features such as an AI (Artificial Intelligence) assistant, product recommendations, and Artificial Intelligence-generated product descriptions. These features improve the shopping experience while helping administrators manage the platform more efficiently.
+
+\section{Requirements Analysis}
+
+\subsection{Functional Requirements}
+
+We identified three main actors in the platform: the Visitor, the Customer, and the Administrator. We also included several external actors that interact with the platform: the AI (Artificial Intelligence) service, the email service, and the Stripe gateway.
+
+As Figure~\ref{fig:global-usecase} illustrates, these actors are connected through a unified functional scope that covers browsing, account management, ordering, intelligent assistance, and administration.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.15\textwidth]{image4.jpeg}
+    \caption{Global use cases}
+    \label{fig:global-usecase}
+\end{figure}
+
+The diagram also shows how the customer journey remains connected to operational services such as payments, notifications, and Artificial Intelligence-assisted recommendations.
+
+\subsubsection{Visitor and Customer Features}
+
+\begin{itemize}
+    \item \textbf{Browse Catalog:} Visitors can explore the products available on the platform and understand the store's offer.
+    \item \textbf{View Product Details:} Visitors can access detailed information about a selected product so they can evaluate its characteristics before making a decision.
+    \item \textbf{Manage Guest Cart:} The visitor can prepare a future purchase by adding products to the cart, removing unwanted items, changing quantities, and reviewing selected products.
+    \item \textbf{Register:} Visitors can create an account and access services reserved for registered users.
+    \item \textbf{Authentication:} Customers can log in to access protected features.
+    \item \textbf{Reset Password:} Users can recover access to their accounts by requesting a password reset when they forget their credentials.
+    \item \textbf{Chat with AI (Artificial Intelligence) Assistant:} The visitor or customer can interact with the AI (Artificial Intelligence) assistant to receive guidance and support during product search.
+    \item \textbf{Search and Recommend Products:} Through the AI (Artificial Intelligence) service, the system can suggest products that correspond to the user's needs and preferences.
+    \item \textbf{Manage Profile:} Customers can view and update personal account information, such as profile details and contact information, to keep the account accurate and up to date.
+    \item \textbf{Checkout Stripe:} Customers can complete a purchase through online payment and confirm the order electronically.
+    \item \textbf{Checkout COD (Cash on Delivery):} Customers can also place an order by selecting cash on delivery as the payment method.
+    \item \textbf{View My Orders:} Customers can view their order history and track the status of previously placed orders.
+    \item \textbf{Process Payment:} In the case of online payment, the Stripe Gateway validates and executes the transaction required to complete the purchase.
+    \item \textbf{Send Order Emails:} After an order is placed or updated, the system sends email notifications to inform the customer about the progress of the order.
+    \item \textbf{Send Password Reset Email:} When a password recovery request is made, the system sends an email that allows the user to continue the reset procedure.
+\end{itemize}
+
+\subsubsection{Administrator Features}
+
+\begin{itemize}
+    \item \textbf{Manage Catalog:} The administrator can control the product catalog by adding new products, modifying existing product information, updating descriptions or prices, and removing products that should no longer be displayed.
+    \item \textbf{Manage Promotions:} The administrator can create promotional offers, modify existing discounts, activate or deactivate campaigns, and organize commercial actions intended to increase sales.
+    \item \textbf{Manage Homepage:} The administrator can update and organize the homepage by highlighting selected products, promotional banners, or important sections visible to users.
+    \item \textbf{Manage Customers:} Administrators can supervise customer accounts by reviewing customer information, monitoring account activity, and following up when necessary.
+    \item \textbf{Manage Orders:} The administrator can oversee the complete order lifecycle by consulting order details, verifying their status, monitoring their progression, and ensuring proper follow-up until completion.
+    \item \textbf{View Analytics:} Administrators can review activity indicators and summaries to evaluate platform performance and support decision-making.
+\end{itemize}
+
+\subsection{Non-Functional Requirements}
+
+
+
+\subsubsection{Global Non-Functional Requirements}
+
+These requirements describe the overall quality constraints of the system:
+
+\begin{itemize}
+    \item \textbf{Security:} The system must secure both client and administrator features through authentication and role-based authorization. Sensitive data such as user credentials, payment information, and account recovery processes must be handled securely.
+    \item \textbf{Reliability and data consistency:} The platform must guarantee the consistency and integrity of business data, including orders, stock, shopping carts, and promotions. All critical operations must be processed in a controlled and coherent manner.
+
+    \item \textbf{Usability:} The user interface must be intuitive, clear, and easy to navigate for both customers and administrators, ensuring a smooth user experience.
+    \item \textbf{Maintainability:} The system must be designed with a modular and well-structured codebase to facilitate debugging, maintenance, and future enhancements.
+
+\end{itemize}
+
+\subsubsection{Technical Non-Functional Requirements (Architectural Requirements)}
+
+The following security practices are also part of the platform's non-functional requirements. They define the safeguards used to protect authentication, sessions, request handling, and administrator access.
+
+\begin{longtable}{|p{4.3cm}|p{9.7cm}|}
+\caption{Security practices applied in the platform}\label{tab:security-practices}\\
+\hline
+\textbf{Security mechanism} & \textbf{Role in the platform} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Security mechanism} & \textbf{Role in the platform} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+
+\texttt{bcrypt} password hashing &
+User passwords are converted into secure hashes before being stored in the database, preventing attackers from reading the original passwords. \\
+\hline
+
+JWT (JSON Web Token) access tokens &
+Allow the platform to recognize authenticated users and grant access to protected resources without requiring repeated logins. \\
+\hline
+
+Refresh tokens in \texttt{httpOnly} cookies &
+Enable users to remain logged in for longer periods while reducing the risk of token theft through client-side scripts. \\
+\hline
+
+Refresh token hashing &
+Stores refresh tokens in a hashed form so that they cannot be directly used if the database is compromised. \\
+\hline
+
+Token revocation &
+Invalidates existing user sessions after important actions such as login from a new device, password change, or password reset. \\
+
+\hline
+
+\texttt{Zod} request validation &
+Verifies that incoming data follows the expected format and rules before it is processed by the application. \\
+\hline
+
+Rate limiting &
+Restricts the number of requests that can be sent in a short time to help protect the platform from spam and abuse. \\
+\hline
+
+Role-based access control &
+Ensures that sensitive features, such as administration functions, can only be accessed by users with the appropriate permissions. \\
+\hline
+
+\end{longtable}
+
+To support the modular nature of our project, we adopted a containerized architecture based on Docker Compose. This choice allows us to isolate the main services, keep the local environment reproducible, and simplify deployment and validation tasks across the team.
+
+Before detailing the involved services, Figure~\ref{fig:arch-overview} summarizes the runtime organization that we adopted for the platform.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.01\textwidth]{image6.png}
+    \caption{Container architecture}
+    \label{fig:arch-overview}
+\end{figure}
+
+Figure~\ref{fig:arch-overview} shows that each major runtime element is deployed in its own container while remaining connected through a shared network. The main parts are:
+
+\begin{itemize}
+    \item \textbf{Frontend container \texttt{ecommerce-frontend}:} Runs the Next.js interface on port \texttt{3000}.
+    \item \textbf{Backend container \texttt{ecommerce-backend}:} Runs the Express.js API (Application Programming Interface) on port \texttt{5000}.
+    \item \textbf{PostgreSQL container \texttt{ecommerce-db}:} Runs PostgreSQL. Inside this container, the main database is \texttt{ecommerce\_db}.
+    \item \textbf{pgAdmin container \texttt{ecommerce-pgadmin}:} Gives a web interface to inspect the database during development.
+    \item \textbf{External services:} The backend connects to Stripe, the email service, and the AI (Artificial Intelligence) service.
+\end{itemize}
+
+This architecture keeps the frontend, backend, database, and administration tools clearly separated while preserving the communication paths required by our project. The detailed component and deployment diagrams are presented in Chapter~2, Section~\ref{sec:design-activity}.
+
+\section{Development Methodology}
+
+Because we developed the platform incrementally and validated each delivered block with the company, we adopted Scrum to organize the project lifecycle. This framework helped us structure the backlog, distribute tasks, and review each sprint against concrete functional objectives.
+
+
+
+\section{Project Planning}
+
+Based on this organization, we divided the project into three sprints. The first sprint established the technical foundation and the initial storefront features, the second sprint focused on transactional functions, and the third sprint introduced intelligent services, analytics, and final stabilization.
+
+Figure~\ref{fig:project-timeline} shows the timeline adopted for the three sprints.
+
+\reportfigure{1.05\textwidth}{project-planning-timeline (4).png}{Project timeline by sprint}{fig:project-timeline}{Add the sprint timeline image here.}
+
+\begin{longtable}{|p{1.5cm}|p{8cm}|p{1.6cm}|p{2.4cm}|}
+\hline
+\textbf{Sprint} & \textbf{User Story} & \textbf{Priority} & \textbf{Period} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Sprint} & \textbf{User Story} & \textbf{Priority} & \textbf{Period} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\multirow{14}{*}{1} & As a developer, I want to set up the environment and initialize the project & 1 & \multirow{14}{*}{30 d} \\
+\cline{2-3}
+ & As a developer, I want to define the database structure and apply the first migrations & 2 & \\
+\cline{2-3}
+ & As a visitor, I can create an account & 4 & \\
+\cline{2-3}
+ & As a user, I can log in to my account & 5 & \\
+\cline{2-3}
+ & As a user, I can reset my password via a secure email link & 6 & \\
+\cline{2-3}
+ & As a user, I can change my password from my profile & 7 & \\
+\cline{2-3}
+ & As a user, I can view and update my profile information & 8 & \\
+\cline{2-3}
+ & As a visitor, I can browse the product catalog & 9 & \\
+\cline{2-3}
+ & As a visitor, I can view the detail page of a product & 10 & \\
+\cline{2-3}
+ & As a visitor, I can search for products by keyword & 11 & \\
+\cline{2-3}
+ & As a visitor, I can filter products by category & 12 & \\
+\cline{2-3}
+ & As a visitor, I can filter products by brand & 13 & \\
+\cline{2-3}
+ & As a visitor, I can view active promotions and flash sales & 14 & \\
+\cline{2-3}
+ & As a developer, I want to deploy locally and prepare the Sprint~1 baseline & 15 & \\
+\hline
+\multirow{13}{*}{2} & As a user, I can add products to my shopping cart & 16 & \multirow{13}{*}{25 d} \\
+\cline{2-3}
+ & As a user, I can update quantities and remove items from my cart & 17 & \\
+\cline{2-3}
+ & As a user, I can place an order with shipping information & 18 & \\
+\cline{2-3}
+ & As a user, I can pay online via Stripe Checkout & 19 & \\
+\cline{2-3}
+ & As a user, I can apply a coupon code & 20 & \\
+\cline{2-3}
+ & As a user, I can view my order history and track its status & 21 & \\
+\cline{2-3}
+ & Automatic payment confirmation and stock update & 22 & \\
+\cline{2-3}
+ & As an admin, I can manage the product catalog & 23 & \\
+\cline{2-3}
+ & As an admin, I can manage categories & 24 & \\
+\cline{2-3}
+ & As an admin, I can manage brands & 25 & \\
+\cline{2-3}
+ & As an admin, I can manage promotions and coupons & 26 & \\
+\cline{2-3}
+ & As an admin, I can update order status & 27 & \\
+\cline{2-3}
+ & As an admin, I can manage customer accounts & 28 & \\
+\hline
+\multirow{9}{*}{3} & As a user, I can use the AI (Artificial Intelligence) assistant during navigation & 29 & \multirow{9}{*}{25 d} \\
+\cline{2-3}
+ & As a user, I can ask the assistant for product suggestions & 30 & \\
+\cline{2-3}
+ & As a user, I can receive suggestions as clickable product cards & 31 & \\
+\cline{2-3}
+ & As a user, I receive only real product results & 32 & \\
+\cline{2-3}
+ & As an admin, I can generate product descriptions & 33 & \\
+\cline{2-3}
+ & As an admin, I can configure the homepage hero banner & 34 & \\
+\cline{2-3}
+ & As a user, I can rate and review products & 35 & \\
+\cline{2-3}
+ & As an admin, I can access the analytics dashboard & 36 & \\
+\cline{2-3}
+ & Final integration and sprint stabilization & 37 & \\
+\hline
+\caption{Global project backlog by sprint}
+\end{longtable}
+
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+
+This preliminary study allowed us to formalize the scope, architecture, and planning of our platform before implementation. It confirms that our project combines storefront management, transactional services, intelligent assistance, and administrative supervision within the same technical ecosystem. The next chapter details Sprint~1, where we established the runtime environment and delivered the first authentication and catalog features.
+
+\ifdefined\FULLREPORT\else
+\end{document}
+\fi

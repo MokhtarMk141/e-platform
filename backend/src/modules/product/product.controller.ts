@@ -47,6 +47,15 @@ export class ProductController {
     const minPrice = this.parseNumberArray(req.query.minPrice);
     const maxPrice = this.parseNumberArray(req.query.maxPrice);
     const search = typeof req.query.search === "string" ? req.query.search : undefined;
+    const promoOnlyValues = Array.isArray(req.query.promoOnly)
+      ? req.query.promoOnly
+      : req.query.promoOnly != null
+        ? [req.query.promoOnly]
+        : [];
+    const promoOnly = promoOnlyValues.some((value) => {
+      const normalized = String(value).toLowerCase();
+      return normalized === "true" || normalized === "1" || normalized === "active";
+    });
     const sortBy = typeof req.query.sortBy === "string" ? (req.query.sortBy as ProductSortBy) : undefined;
 
     const result = await this.productService.getAllProducts({
@@ -56,6 +65,7 @@ export class ProductController {
       minPrice,
       maxPrice,
       search,
+      promoOnly,
       sortBy,
     });
 
@@ -156,7 +166,7 @@ export class ProductController {
           : undefined,
     });
 
-    const generated = this.productContentService.generateDescription(dto);
+    const generated = await this.productContentService.generateDescription(dto);
 
     return sendSuccess(res, {
       message: "Product content generated successfully",

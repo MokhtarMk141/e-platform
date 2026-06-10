@@ -1,0 +1,335 @@
+' Sequence diagrams for the e-platform report.
+' Export each diagram separately with PlantUML.
+
+@startuml s1-frontend-product-search.png
+skinparam maxMessageSize 190
+skinparam ParticipantPadding 8
+skinparam BoxPadding 6
+
+
+actor Visitor
+boundary "Product Listing Page" as ProductPage
+control "useProducts hook" as UseProducts
+control "ProductService" as ProductService
+boundary "product.controller.ts" as Api
+
+Visitor -> ProductPage : Enter keyword or select filters
+ProductPage -> ProductPage : Build query state\n(search, category, brand, sort, page)
+ProductPage -> UseProducts : Refresh products(query)
+UseProducts -> ProductService : getProducts(query)
+ProductService -> Api : HTTP (Hypertext Transfer Protocol) GET /products?search&categoryId&brandId&sortBy
+Api --> ProductService : Product list + pagination
+ProductService --> UseProducts : Normalized response
+UseProducts --> ProductPage : products, total, loading=false
+ProductPage --> Visitor : Display filtered product cards
+
+@enduml
+
+@startuml s1-frontend-login.png
+skinparam maxMessageSize 190
+skinparam ParticipantPadding 8
+skinparam BoxPadding 6
+
+
+actor User
+boundary "Login Page" as LoginPage
+control "useAuth hook" as UseAuth
+control "AuthService" as AuthService
+boundary "auth.controller.ts" as AuthApi
+collections "Browser Storage" as Storage
+boundary "Home Page" as HomePage
+
+User -> LoginPage : Enter email and password
+LoginPage -> LoginPage : Validate required fields
+LoginPage -> UseAuth : login(credentials)
+UseAuth -> AuthService : login(credentials)
+AuthService -> AuthApi : POST /auth/login
+AuthApi --> AuthService : accessToken + user
+AuthService --> UseAuth : Auth response
+UseAuth -> Storage : Save access token and user state
+UseAuth --> LoginPage : Authenticated session
+LoginPage -> HomePage : Redirect to storefront
+HomePage --> User : Display connected navigation
+
+@enduml
+
+@startuml s1-backend-login.png
+skinparam maxMessageSize 190
+skinparam ParticipantPadding 8
+skinparam BoxPadding 6
+
+
+actor User
+boundary "auth.controller.ts" as AuthController
+control "auth.service.ts" as AuthService
+database "user.repository.ts" as UserRepository
+database "database.ts" as Database
+collections "auth.service.ts" as RefreshToken
+
+User -> AuthController : POST /api/auth/login\nemail, password
+AuthController -> AuthController : Validate LoginDto
+AuthController -> AuthService : login(email, password)
+AuthService -> UserRepository : findByEmail(email)
+UserRepository -> Database : SELECT user by email
+Database --> UserRepository : User record
+UserRepository --> AuthService : User
+AuthService -> AuthService : Compare password with bcrypt
+AuthService -> AuthService : Generate JWT (JSON Web Token) access token
+AuthService -> RefreshToken : Create refresh token
+RefreshToken -> Database : INSERT refresh token
+Database --> RefreshToken : Stored token
+AuthService --> AuthController : accessToken, user, refreshCookie
+AuthController --> User : 200 OK + access token\nhttpOnly refresh cookie
+
+@enduml
+
+@startuml s1-backend-product-list.png
+skinparam maxMessageSize 190
+skinparam ParticipantPadding 8
+skinparam BoxPadding 6
+
+
+actor Visitor
+boundary "product.controller.ts" as ProductController
+control "product.service.ts" as ProductService
+database "product.repository.ts" as ProductRepository
+control "promotion.service.ts" as PromotionService
+database "database.ts" as Database
+
+Visitor -> ProductController : GET /api/products\nsearch, categoryId, brandId, sortBy
+ProductController -> ProductController : Read and normalize query params
+ProductController -> ProductService : getAllProducts(filters)
+ProductService -> ProductRepository : findMany(filters, pagination)
+ProductRepository -> Database : SELECT products with category and brand
+Database --> ProductRepository : Products + total count
+ProductRepository --> ProductService : Product page result
+ProductService -> PromotionService : resolvePricingForProducts(products)
+PromotionService -> Database : Load active promotions
+Database --> PromotionService : Discounts and flash sales
+PromotionService --> ProductService : Resolved prices
+ProductService --> ProductController : ProductResponseDto list
+ProductController --> Visitor : 200 OK + products + pagination
+
+@enduml
+
+@startuml s2-frontend-stripe-checkout.png
+skinparam maxMessageSize 190
+skinparam ParticipantPadding 8
+skinparam BoxPadding 6
+
+
+actor Customer
+boundary "Checkout Page" as CheckoutPage
+control "Cart Store" as CartStore
+control "PaymentService" as PaymentService
+boundary "payments.controller.ts" as PaymentApi
+participant "Stripe Checkout" as Stripe
+
+Customer -> CheckoutPage : Fill shipping form\nChoose Stripe payment
+CheckoutPage -> CartStore : Read cart items and totals
+CartStore --> CheckoutPage : Current cart summary
+CheckoutPage -> PaymentService : createCheckoutSession(shippingData)
+PaymentService -> PaymentApi : POST checkout-session\nBearer token + shipping fields
+PaymentApi --> PaymentService : checkoutUrl
+PaymentService --> CheckoutPage : checkoutUrl
+CheckoutPage -> Stripe : Redirect browser to hosted checkout
+Stripe --> Customer : Payment form
+
+@enduml
+
+@startuml s2-frontend-add-to-cart.png
+skinparam maxMessageSize 190
+skinparam ParticipantPadding 8
+skinparam BoxPadding 6
+
+
+actor Customer
+boundary "Product Detail Page" as ProductDetail
+control "Cart Store" as CartStore
+control "CartService" as CartService
+boundary "cart.controller.ts" as CartApi
+boundary "Cart Drawer" as CartDrawer
+
+Customer -> ProductDetail : Click Add to Cart
+ProductDetail -> CartStore : addItem(productId, quantity)
+CartStore -> CartService : addItem(payload)
+CartService -> CartApi : POST /cart/items\nBearer token + productId
+CartApi --> CartService : Updated cart
+CartService --> CartStore : Cart response
+CartStore -> CartDrawer : Open drawer and update state
+CartDrawer --> Customer : Show item, subtotal, checkout action
+
+@enduml
+
+@startuml s2-backend-stripe-webhook.png
+skinparam maxMessageSize 190
+skinparam ParticipantPadding 8
+skinparam BoxPadding 6
+
+
+participant "Stripe" as Stripe
+boundary "payments.controller.ts" as PaymentsController
+control "payments.service.ts" as PaymentsService
+control "order.service.ts" as OrderService
+database "database.ts" as Transaction
+database "database.ts" as Database
+participant "order.email.ts" as EmailService
+
+Stripe -> PaymentsController : POST /api/payments/webhook\ncheckout.session.completed
+PaymentsController -> PaymentsController : Verify Stripe signature
+PaymentsController -> PaymentsService : handleWebhook(event)
+PaymentsService -> PaymentsService : Read orderId from metadata
+PaymentsService -> OrderService : confirmStripeOrder(orderId, session)
+OrderService -> Transaction : Start transaction
+Transaction -> Database : Load pending order and cart
+Database --> Transaction : Order, items, stock
+Transaction -> Database : Decrement product stock
+Transaction -> Database : Mark order PAID
+Transaction -> Database : Clear customer cart
+Transaction --> OrderService : Commit
+OrderService -> EmailService : Send order confirmation
+OrderService --> PaymentsService : Confirmed order
+PaymentsService --> PaymentsController : Webhook processed
+PaymentsController --> Stripe : 200 OK
+
+@enduml
+
+@startuml s2-backend-cod-checkout.png
+skinparam maxMessageSize 190
+skinparam ParticipantPadding 8
+skinparam BoxPadding 6
+
+
+actor Customer
+boundary "order.controller.ts" as OrderController
+control "order.service.ts" as OrderService
+database "cart.repository.ts" as CartRepository
+control "promotion.service.ts" as PromotionService
+database "database.ts" as Transaction
+database "database.ts" as Database
+participant "order.email.ts" as EmailService
+
+Customer -> OrderController : POST /api/orders/checkout\nshipping + CASH_ON_DELIVERY
+OrderController -> OrderController : Validate checkout payload
+OrderController -> OrderService : checkout(userId, checkoutData)
+OrderService -> CartRepository : findByUserId(userId)
+CartRepository -> Database : Load cart and cart items
+Database --> CartRepository : Cart with products
+CartRepository --> OrderService : Current cart
+OrderService -> PromotionService : Apply active promotions and coupon
+PromotionService --> OrderService : Final total
+OrderService -> Transaction : Start cart-to-order transaction
+Transaction -> Database : Verify stock
+Transaction -> Database : Create order and order items
+Transaction -> Database : Decrement stock
+Transaction -> Database : Clear cart
+Transaction --> OrderService : Commit order
+OrderService -> EmailService : Send confirmation email
+OrderService --> OrderController : Created order
+OrderController --> Customer : 201 Created + order
+
+@enduml
+
+@startuml s3-frontend-chatbot-product-cards.png
+skinparam maxMessageSize 190
+skinparam ParticipantPadding 8
+skinparam BoxPadding 6
+
+
+actor User
+boundary "Floating Chatbot Widget" as ChatWidget
+control "ChatbotService" as ChatbotService
+boundary "chatbot.controller.ts" as ChatApi
+boundary "Product Detail Page" as ProductDetail
+
+User -> ChatWidget : Ask for a product suggestion
+ChatWidget -> ChatWidget : Add user message\nShow loading state
+ChatWidget -> ChatbotService : sendMessage(prompt, sessionId)
+ChatbotService -> ChatApi : POST /chatbot/chat\nprompt + sessionId
+ChatApi --> ChatbotService : reply + product cards
+ChatbotService --> ChatWidget : Assistant message
+ChatWidget -> ChatWidget : Render text answer
+ChatWidget -> ChatWidget : Render clickable product cards
+User -> ChatWidget : Click product card
+ChatWidget -> ProductDetail : Navigate to /product-page?id=productId
+ProductDetail --> User : Display selected product
+
+@enduml
+
+@startuml s3-frontend-ai-description.png
+skinparam maxMessageSize 190
+skinparam ParticipantPadding 8
+skinparam BoxPadding 6
+
+
+actor Admin
+boundary "Admin Product Form" as ProductForm
+control "ProductService" as ProductService
+boundary "product.controller.ts" as GenerateApi
+
+Admin -> ProductForm : Enter product name and metadata
+Admin -> ProductForm : Click AI (Artificial Intelligence) Fill Description
+ProductForm -> ProductForm : Collect name, category,\nbrand, price, stock
+ProductForm -> ProductService : generateContent(productDraft)
+ProductService -> GenerateApi : POST /products/generate-content\nBearer admin token
+GenerateApi --> ProductService : Generated description
+ProductService --> ProductForm : Description text
+ProductForm -> ProductForm : Fill description editor
+ProductForm --> Admin : Show generated content for review
+
+@enduml
+
+@startuml s3-backend-chatbot-catalog-search.png
+skinparam maxMessageSize 190
+skinparam ParticipantPadding 8
+skinparam BoxPadding 6
+
+
+actor User
+boundary "chatbot.controller.ts" as ChatbotController
+control "chatbot.service.ts" as ChatbotService
+control "chatbot-retrieval.service.ts" as RetrievalService
+database "database.ts" as CatalogDb
+participant "AI (Artificial Intelligence) Model" as AiModel
+
+User -> ChatbotController : POST /api/chatbot/chat\nprompt, sessionId
+ChatbotController -> ChatbotService : sendMessage(prompt, sessionId)
+ChatbotService -> ChatbotService : Load or create conversation session
+ChatbotService -> ChatbotService : Detect product-related request
+ChatbotService -> RetrievalService : searchProducts(prompt)
+RetrievalService -> CatalogDb : Query products, categories,\nbrands, prices, stock
+CatalogDb --> RetrievalService : Matching real products
+RetrievalService --> ChatbotService : Product context + cards
+ChatbotService -> AiModel : Generate answer using only\ncatalog context
+AiModel --> ChatbotService : Final assistant reply
+ChatbotService --> ChatbotController : reply, sessionId, products
+ChatbotController --> User : 200 OK + answer + product cards
+
+@enduml
+
+@startuml s3-backend-ai-description.png
+skinparam maxMessageSize 190
+skinparam ParticipantPadding 8
+skinparam BoxPadding 6
+
+
+actor Admin
+boundary "product.controller.ts" as ProductController
+control "auth.middleware.ts" as AuthMiddleware
+control "product.service.ts" as ProductService
+control "chatbot.service.ts" as ChatbotService
+participant "AI (Artificial Intelligence) Model" as AiModel
+
+Admin -> ProductController : POST /api/products/generate-content\nproduct metadata
+ProductController -> AuthMiddleware : Verify token and ADMIN (administrator) role
+AuthMiddleware --> ProductController : Access granted
+ProductController -> ProductController : Validate generation payload
+ProductController -> ProductService : generateProductContent(data)
+ProductService -> ChatbotService : generateText(prompt from product data)
+ChatbotService -> AiModel : Ask for e-commerce description
+AiModel --> ChatbotService : Generated description
+ChatbotService --> ProductService : Description text
+ProductService --> ProductController : GeneratedProductContentDto
+ProductController --> Admin : 200 OK + description
+
+@enduml

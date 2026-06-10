@@ -46,6 +46,10 @@ export class BrandService {
     return ApiClient.put<BrandResponse>(`/brands/${id}`, data)
   }
 
+  static generateContent(name: string): Promise<{ success: boolean; data: { description: string } }> {
+    return ApiClient.post<{ success: boolean; data: { description: string } }>('/brands/generate-content', { name })
+  }
+
   static delete(id: string): Promise<void> {
     return ApiClient.delete<void>(`/brands/${id}`)
   }

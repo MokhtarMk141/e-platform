@@ -1,0 +1,180 @@
+@startuml
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+package "API Routes" {
+  class AuthApiRoutes <<API>> {
+    +POST /register
+    +POST /login
+    +POST /refresh
+    +POST /logout
+    +POST /logout-all
+    +POST /forgot-password
+    +POST /reset-password
+    +POST /change-password
+  }
+
+  class UserApiRoutes <<API>> {
+    +POST /
+    +GET /me
+    +PATCH /me
+    +GET /
+    +GET /:id
+  }
+}
+
+package "Controllers" {
+  class AuthController <<Controller>> {
+    +register()
+    +login()
+    +refresh()
+    +logout()
+    +logoutAll()
+    +forgotPassword()
+    +resetPassword()
+    +changePassword()
+  }
+
+  class UserController <<Controller>> {
+    +create()
+    +findAll()
+    +findOne()
+    +getMe()
+    +updateMe()
+  }
+}
+
+package "DTOs" {
+  class RegisterDto <<DTO>> {
+    +name
+    +email
+    +password
+    +phone
+  }
+
+  class LoginDto <<DTO>> {
+    +email
+    +password
+  }
+
+  class ForgotPasswordDto <<DTO>> {
+    +email
+  }
+
+  class ResetPasswordDto <<DTO>> {
+    +token
+    +password
+  }
+
+  class ChangePasswordDto <<DTO>> {
+    +currentPassword
+    +newPassword
+    +confirmPassword
+  }
+
+  class CreateUserDto <<DTO>> {
+    +name
+    +email
+    +password
+    +phone
+  }
+
+  class UpdateUserDto <<DTO>> {
+    +name
+    +email
+    +phone
+  }
+
+  class UserResponseDto <<DTO>> {
+    +id
+    +name
+    +email
+    +phone
+    +role
+    +createdAt
+  }
+}
+
+package "Services" {
+  class AuthService <<Service>> {
+    +register(dto)
+    +login(dto)
+    +refreshAccessToken(token)
+    +logout(token)
+    +logoutAll(userId)
+    +forgotPassword(email)
+    +resetPassword(token, password)
+    +changePassword(userId, currentPass, newPass)
+  }
+
+  class UserService <<Service>> {
+    +createUser(dto)
+    +getUser(id)
+    +getUsers()
+    +updateUser(id, dto)
+  }
+}
+
+package "Repositories" {
+  class UserRepository <<Repository>> {
+    +findByEmail(email)
+    +findById(id)
+    +findAll()
+    +create(data)
+    +update(id, data)
+    +updatePassword(id, password)
+  }
+}
+
+package "Entities" {
+  class User <<Entity>> {
+    +id
+    +name
+    +email
+    +password
+    +phone
+    +role
+    +createdAt
+  }
+
+  class RefreshToken <<Entity>> {
+    +id
+    +token
+    +userId
+    +expiresAt
+    +revoked
+  }
+
+  class PasswordResetToken <<Entity>> {
+    +id
+    +token
+    +userId
+    +expiresAt
+  }
+}
+
+AuthApiRoutes --> AuthController
+UserApiRoutes --> UserController
+
+AuthController --> RegisterDto
+AuthController --> LoginDto
+AuthController --> ForgotPasswordDto
+AuthController --> ResetPasswordDto
+AuthController --> ChangePasswordDto
+UserController --> CreateUserDto
+UserController --> UpdateUserDto
+
+AuthController --> AuthService
+UserController --> UserService
+
+AuthService --> UserRepository
+UserService --> UserRepository
+
+AuthService --> User
+AuthService --> RefreshToken
+AuthService --> PasswordResetToken
+UserService --> User
+UserService --> UserResponseDto
+@enduml

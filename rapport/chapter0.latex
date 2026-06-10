@@ -1,0 +1,269 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+
+% Overleaf free projects can time out when compiling every large screenshot.
+% Keep this true to generate the contents/page numbers quickly.
+% Change to \overleaffastcompilefalse only when you need the final PDF with images.
+\newif\ifoverleaffastcompile
+\overleaffastcompiletrue
+\ifoverleaffastcompile
+  \usepackage[draft]{graphicx}
+  \hfuzz=100pt
+  \vfuzz=100pt
+  \hbadness=10000
+  \vbadness=10000
+\else
+  \usepackage{graphicx}
+\fi
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{pdflscape}
+\geometry{margin=1in}
+
+\setlength{\parindent}{1.5em}
+\usepackage{indentfirst}
+
+\graphicspath{{./}{./vertopal_c2a19ad91d814503ad6eefd55ac22ae8/media/}{./screenshots/}{./docs/screenshots/}}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric}
+
+\lstset{
+    basicstyle=\small\ttfamily,
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny,
+    tabsize=2,
+    backgroundcolor=\color{gray!5}
+}
+
+\setlist[enumerate,1]{label=\alph*)}
+\newcounter{subsubsubsection}[subsubsection]
+\renewcommand{\thesubsubsubsection}{\thesubsubsection.\arabic{subsubsubsection}}
+\newcommand{\subsubsubsection}[1]{%
+  \refstepcounter{subsubsubsection}%
+  \vspace{0.3cm}\noindent\textbf{\thesubsubsubsection\quad #1}\par
+}
+\makeatletter
+\def\@makechapterhead#1{%
+  \vspace*{40\p@}%
+  {\parindent \z@ \raggedright \normalfont
+    \interlinepenalty\@M
+    \Huge \bfseries #1\par\nobreak
+    \vskip 30\p@
+  }}
+\def\@makeschapterhead#1{%
+  \vspace*{40\p@}%
+  {\parindent \z@ \raggedright \normalfont
+    \interlinepenalty\@M
+    \Huge \bfseries #1\par\nobreak
+    \vskip 30\p@
+  }}
+\makeatother
+
+\newcommand{\reportfronttitlepage}[1]{%
+  \clearpage
+  \thispagestyle{empty}
+  \vspace*{\fill}
+  \begin{center}
+    {\Huge\bfseries #1\par}
+  \end{center}
+  \vspace*{\fill}
+  \clearpage
+}
+
+\newcommand{\reportchaptertitlepage}[2]{%
+  \clearpage
+  \setcounter{chapter}{#1}
+  \setcounter{section}{0}
+  \setcounter{figure}{0}
+  \setcounter{table}{0}
+  \phantomsection
+  \addcontentsline{toc}{chapter}{Chapter #1: #2}
+  \thispagestyle{empty}
+  \vspace*{\fill}
+  \begin{center}
+    {\Huge\bfseries Chapter #1\par}
+    \vspace{0.8cm}
+    {\LARGE\bfseries #2\par}
+  \end{center}
+  \vspace*{\fill}
+  \clearpage
+}
+
+\renewcommand{\thesection}{\Roman{section}}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{4}
+
+\definecolor{diagblue}{RGB}{230,240,252}
+\definecolor{diaggreen}{RGB}{230,244,234}
+\definecolor{diagorange}{RGB}{252,239,223}
+\definecolor{diaggray}{RGB}{245,245,245}
+
+\tikzset{
+  umlclass/.style={
+    draw,
+    rounded corners=3pt,
+    fill=diagblue,
+    align=left,
+    inner sep=6pt,
+    minimum width=3.4cm
+  },
+  compbox/.style={
+    draw,
+    rounded corners=3pt,
+    fill=diaggreen,
+    align=center,
+    inner sep=6pt,
+    minimum width=3cm,
+    minimum height=1cm
+  },
+  deploybox/.style={
+    draw,
+    rounded corners=3pt,
+    fill=diagorange,
+    align=center,
+    inner sep=6pt,
+    minimum width=3.1cm,
+    minimum height=1cm
+  },
+  packagebox/.style={
+    draw,
+    rounded corners=4pt,
+    fill=diaggray,
+    inner sep=10pt
+  },
+  diagramarrow/.style={-Latex, thick}
+}
+
+\newcommand{\reportplaceholder}[2]{%
+  \fbox{%
+    \parbox[c][5.2cm][c]{0.88\textwidth}{\centering
+      \textbf{Image to add}\\[0.25cm]
+      \texttt{#1}\\[0.2cm]
+      #2
+    }%
+  }%
+}
+
+\newcommand{\reportfigure}[5]{%
+\begin{figure}[H]
+    \centering
+    \IfFileExists{#2}{
+        \includegraphics[width=#1]{#2}
+    }{
+        \reportplaceholder{#2}{#5}
+    }
+    \caption{#3}
+    \label{#4}
+\end{figure}
+}
+
+\newcommand{\reporturlfigure}[6]{%
+\begin{figure}[H]
+    \centering
+    {\small\url{#6}}\par\vspace{0.2cm}
+    \IfFileExists{#2}{
+        \includegraphics[width=#1]{#2}
+    }{
+        \reportplaceholder{#2}{#5}
+    }
+    \caption{#3}
+    \label{#4}
+\end{figure}
+}
+
+\newcommand{\sequencediagrampage}[4]{%
+\begin{landscape}
+    \thispagestyle{plain}
+    \noindent Figure~\ref{#1} #2\par
+
+    \vspace{0.2cm}
+    \begin{center}
+        \includegraphics[width=\linewidth,height=0.88\textheight,keepaspectratio]{#3}
+        \captionof{figure}{#4}
+        \label{#1}
+    \end{center}
+\end{landscape}
+}
+
+\begin{document}
+
+\clearpage
+\thispagestyle{empty}
+\chapter*{Dedication}
+
+We dedicate this work to our parents and our families, whose love and support stayed with us throughout every stage of this journey.
+
+Behind every page of this report, there were many moments of effort, pressure, patience, and persistence. During those moments, our families gave us balance and peace. They listened to us, encouraged us, and reminded us that progress is built step by step.
+
+We also dedicate this work to the people who believed in us and gave us the confidence to continue with commitment and hope. Their trust meant a great deal to us, especially during the most demanding parts of this project.
+
+This work carries not only what we learned and achieved, but also the value of the support that surrounded us along the way. We offer it with affection, respect, and sincere gratitude.
+
+\clearpage
+\thispagestyle{empty}
+\chapter*{Acknowledgements}
+
+We would like to express our sincere appreciation to all those who contributed, directly or indirectly, to the completion of this work.
+
+Our first thanks go to our academic supervisor, \textbf{Mr. Nissen Masmoudi}, for his guidance, availability, and valuable advice throughout this project. His remarks, encouragement, and continuous follow-up helped us improve both the technical quality of our work and the overall quality of this report.
+
+We would also like to thank our company supervisor, \textbf{Mr. Anis Kammoun}, for his trust, guidance, and professional support during this internship. His advice and observations were very helpful during the development of the e-commerce platform, especially in the implementation of the main storefront, administrative, and intelligent features.
+
+We are equally grateful to the team at \textbf{Sofflex} for the welcoming environment, the collaboration, and the support they provided throughout this internship period. Working in a professional setting helped us strengthen our technical skills, improve our teamwork, and better understand the practical side of software development.
+
+We would also like to thank our teachers for the knowledge, training, and support they provided throughout our academic journey. Their efforts played an important role in helping us build the foundation that allowed us to complete this project.
+
+Finally, we would like to thank our families and everyone who supported us throughout this experience. Their encouragement, patience, and confidence in us meant a great deal and helped us carry this work through to completion.
+
+\clearpage
+\renewcommand{\listfigurename}{List of Figures}
+\phantomsection
+\addcontentsline{toc}{chapter}{List of Figures}
+\listoffigures
+
+\clearpage
+\tableofcontents
+
+\clearpage
+\def\FULLREPORT{1}
+
+\chapter*{General Introduction}
+\addcontentsline{toc}{chapter}{General Introduction}
+This report presents the design and development of a modern e-commerce platform created during our internship project. The main objective of this work is to build a complete web solution where users can browse products, manage their cart, place orders, and use intelligent features. At the same time, the platform gives administrators the tools they need to manage products, orders, customers, promotions, homepage content, reviews, and analytics.
+
+The project is based on a web architecture composed of a frontend application, a backend API (Application Programming Interface), and a relational database. It also includes several important services such as authentication, payment, promotion management, customer reviews, an AI (Artificial Intelligence) assistant, and an analytics dashboard. This organization allowed us to develop the platform step by step while following an agile approach divided into sprints.
+
+This report is organized into four main chapters. The first chapter presents the general context of the project, the host company, the problem statement, the proposed solution, the system requirements, and the adopted methodology. The following chapters describe the work completed during the three project sprints, starting with the technical environment and authentication features, then moving to cart, checkout, payment, administration, and finally the intelligent and analytical features of the platform.
+
+\reportchaptertitlepage{1}{General Project Presentation}
+\IfFileExists{chapter1.tex}{\input{chapter1.tex}}{\input{"chapter1 (1).tex"}}
+
+\reportchaptertitlepage{2}{Sprint 1: Environment Setup, Authentication, and Catalog}
+\IfFileExists{chapter2.tex}{\input{chapter2.tex}}{\input{"chapter2 (1).tex"}}
+
+\reportchaptertitlepage{3}{Sprint 2: Cart, Checkout, Payment, and Administration}
+\IfFileExists{chapter3.tex}{\input{chapter3.tex}}{\input{"chapter3 (2).tex"}}
+
+\reportchaptertitlepage{4}{Sprint 3: Intelligent Features and Analytics}
+\IfFileExists{chapter4.tex}{\input{chapter4.tex}}{\input{"chapter4 (1).tex"}}
+
+
+
+\end{document}
+
